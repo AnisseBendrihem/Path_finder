@@ -37,7 +37,7 @@ async function loadDashboard() {
         renderDashboard();
     } catch (e) {
         document.getElementById("dashboard-grid").innerHTML =
-            '<div class="loading">❌ Erreur de chargement. Vérifie que data.json existe.</div>';
+            '<div class="loading">[ERR] Erreur de chargement. Verifie que data.json existe.</div>';
     }
 }
 
@@ -63,7 +63,7 @@ function renderDashboard() {
 
         let conditionsHtml = "";
         for (const c of prog.conditions) {
-            const icon = c.ok ? "✅" : "❌";
+            const icon = c.ok ? "[OK]" : "[--]";
             const miniBarClass = c.percent >= 100 ? "green" : c.percent >= 50 ? "orange" : "red";
             conditionsHtml += `
                 <li>
@@ -128,7 +128,7 @@ async function loadWorkOptions() {
         renderWorkOptions();
     } catch (e) {
         document.getElementById("work-grid").innerHTML =
-            '<div class="loading">❌ Erreur de chargement des options Work.</div>';
+            '<div class="loading">[ERR] Erreur de chargement des options Work.</div>';
     }
 }
 
@@ -170,7 +170,7 @@ function selectWorkChoice(id) {
 async function generatePlan() {
     const btn = document.getElementById("generate-btn");
     btn.disabled = true;
-    btn.textContent = "⏳ Calcul en cours...";
+    btn.textContent = "[...] Calcul en cours...";
 
     try {
         const res = await fetch("/api/plan", {
@@ -190,7 +190,7 @@ async function generatePlan() {
     }
 
     btn.disabled = false;
-    btn.textContent = "🚀 Générer mon plan de route";
+    btn.textContent = "[RUN] Generer mon plan de route";
 }
 
 
@@ -201,15 +201,15 @@ function renderResults(plan) {
     resultsDiv.classList.add("visible");
 
     // Title
-    const modeLabels = { fast: "🏎️ Fast Run", opti: "🎯 Opti Run", iht: "🏆 I Have Time" };
+    const modeLabels = { fast: "> Fast Run", opti: "> Opti Run", iht: "> I Have Time" };
     document.getElementById("results-title").textContent =
-        `📋 Plan — ${plan.rncp} — ${modeLabels[plan.mode]}`;
+        `[OK] Plan -- ${plan.rncp} -- ${modeLabels[plan.mode]}`;
 
     // Header stats
     const header = document.getElementById("results-header");
     const statusBadge = plan.all_conditions_met
-        ? '<span class="all-ok">✅ Toutes les conditions couvertes</span>'
-        : '<span class="not-ok">⚠️ Conditions non entièrement couvertes</span>';
+        ? '<span class="all-ok">[OK] Toutes les conditions couvertes</span>'
+        : '<span class="not-ok">[!!] Conditions non entierement couvertes</span>';
 
     header.innerHTML = `
         <div class="stat">
@@ -221,14 +221,14 @@ function renderResults(plan) {
             <div class="stat-label">XP Total</div>
         </div>
         <div class="stat">
-            <div class="stat-value">⏱️ ${plan.total_duration_label}</div>
-            <div class="stat-label">Durée estimée</div>
+            <div class="stat-value">${plan.total_duration_label}</div>
+            <div class="stat-label">Duree estimee</div>
         </div>
         <div class="stat">
-            <div class="stat-value" style="font-size:16px">💼</div>
+            <div class="stat-value" style="font-size:16px">&gt;</div>
             <div class="stat-label">${plan.work_choice.label}</div>
         </div>
-        ${plan.orientation ? `<div class="stat"><div class="stat-value" style="font-size:16px">🎯</div><div class="stat-label">${plan.orientation}</div></div>` : ""}
+        ${plan.orientation ? `<div class="stat"><div class="stat-value" style="font-size:16px">&gt;</div><div class="stat-label">${plan.orientation}</div></div>` : ""}
         ${statusBadge}
     `;
 
@@ -282,7 +282,7 @@ function renderResults(plan) {
     simGrid.innerHTML = "";
 
     plan.simulation.forEach(s => {
-        const icon = s.ok ? "✅" : "❌";
+        const icon = s.ok ? "[OK]" : "[--]";
         const typeLabel = s.type === "xp" ? "XP" : "projets";
         const div = document.createElement("div");
         div.className = "sim-item";

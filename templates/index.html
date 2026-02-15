@@ -9,7 +9,7 @@
 <body>
 
 <div class="header">
-    <h1>🎮 <span>42 RNCP</span> PathFinder</h1>
+    <h1>&gt; <span>42 RNCP</span> PathFinder_</h1>
     <div class="student-info" id="student-info">
         <span id="student-login">Chargement...</span>
         <span class="level-badge" id="student-level">—</span>
@@ -20,26 +20,26 @@
 <div class="main">
 
     <!-- DASHBOARD -->
-    <h2 class="section-title">📊 Progression RNCP</h2>
+    <h2 class="section-title">[::] Progression RNCP</h2>
     <div class="dashboard-grid" id="dashboard-grid">
         <div class="loading"><div class="spinner"></div><br>Chargement des données...</div>
     </div>
 
     <!-- MODE SELECTOR -->
-    <h2 class="section-title">🎯 Choisis ton mode</h2>
+    <h2 class="section-title">[>>] Choisis ton mode</h2>
     <div class="mode-grid">
         <div class="mode-card" data-mode="fast" onclick="selectMode('fast')">
-            <div class="mode-icon">🏎️</div>
+            <div class="mode-icon">&lt;/&gt;</div>
             <h3>Fast Run</h3>
             <p>Le chemin le plus court vers le diplôme. Minimum de projets, maximum d'efficacité.</p>
         </div>
         <div class="mode-card" data-mode="opti" onclick="selectMode('opti')">
-            <div class="mode-icon">🎯</div>
+            <div class="mode-icon">[*]</div>
             <h3>Opti Run</h3>
             <p>Le diplôme + un profil métier concret. Projets valorisés sur le marché du travail.</p>
         </div>
         <div class="mode-card" data-mode="iht" onclick="selectMode('iht')">
-            <div class="mode-icon">🏆</div>
+            <div class="mode-icon">{+}</div>
             <h3>I Have Time</h3>
             <p>Le profil le plus puissant. Projets impressionnants et formateurs.</p>
         </div>
@@ -47,19 +47,19 @@
 
     <!-- ORIENTATION (visible uniquement en mode opti) -->
     <div class="orientation-section" id="orientation-section">
-        <h2 class="section-title">💼 Ton orientation métier</h2>
+        <h2 class="section-title">[=>] Ton orientation metier</h2>
         <div class="orientation-grid">
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="DevOps / Cloud">☁️ DevOps / Cloud</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Cybersécurité">🔒 Cybersécurité</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Intelligence Artificielle / Data Science">🤖 IA / Data Science</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Développement Web">🌐 Développement Web</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Systèmes / Embarqué / Kernel">⚙️ Systèmes / Kernel</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="DevOps / Cloud">&gt; DevOps / Cloud</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Cybersécurité">&gt; Cybersecurite</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Intelligence Artificielle / Data Science">&gt; IA / Data Science</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Développement Web">&gt; Developpement Web</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Systèmes / Embarqué / Kernel">&gt; Systemes / Kernel</button>
         </div>
     </div>
 
     <!-- WORK SELECTOR -->
     <div class="work-section" id="work-section">
-        <h2 class="section-title">💼 Ton expérience professionnelle</h2>
+        <h2 class="section-title">[=>] Ton experience professionnelle</h2>
         <p class="work-subtitle">L'algo gère les projets techniques — toi tu choisis ton parcours pro. <strong>2 Work Experience</strong> sont requises pour le RNCP.</p>
         <div class="work-grid" id="work-grid">
             <div class="loading"><div class="spinner"></div><br>Chargement...</div>
@@ -68,18 +68,18 @@
 
     <!-- GENERATE BUTTON -->
     <button class="generate-btn" id="generate-btn" onclick="generatePlan()" disabled>
-        🚀 Générer mon plan de route
+        [RUN] Generer mon plan de route
     </button>
 
     <!-- RESULTS -->
     <div class="results" id="results">
-        <h2 class="section-title" id="results-title">📋 Plan de route</h2>
+        <h2 class="section-title" id="results-title">[OK] Plan de route</h2>
 
         <div class="results-header" id="results-header"></div>
 
         <!-- WORK PROJECTS TABLE -->
         <div class="work-results" id="work-results">
-            <h3 class="sub-title">💼 Parcours professionnel choisi</h3>
+            <h3 class="sub-title">&gt; Parcours professionnel choisi</h3>
             <table class="projects-table work-table">
                 <thead>
                     <tr>
@@ -94,7 +94,7 @@
         </div>
 
         <!-- TECHNICAL PROJECTS TABLE -->
-        <h3 class="sub-title">🔧 Projets techniques à valider</h3>
+        <h3 class="sub-title">&gt; Projets techniques a valider</h3>
         <table class="projects-table">
             <thead>
                 <tr>
@@ -112,7 +112,7 @@
 
         <!-- SIMULATION -->
         <div class="simulation" id="simulation">
-            <h3>🔮 Simulation — État après le plan</h3>
+            <h3>[ ~ ] Simulation -- Etat apres le plan</h3>
             <div class="sim-grid" id="sim-grid"></div>
         </div>
     </div>

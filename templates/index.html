@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>42 RNCP PathFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>🎮 <span>42 RNCP</span> PathFinder</h1>
+    <div class="student-info" id="student-info">
+        <span id="student-login">Chargement...</span>
+        <span class="level-badge" id="student-level">—</span>
+        <span id="student-projects">— projets</span>
+    </div>
+</div>
+
+<div class="main">
+
+    <!-- DASHBOARD -->
+    <h2 class="section-title">📊 Progression RNCP</h2>
+    <div class="dashboard-grid" id="dashboard-grid">
+        <div class="loading"><div class="spinner"></div><br>Chargement des données...</div>
+    </div>
+
+    <!-- MODE SELECTOR -->
+    <h2 class="section-title">🎯 Choisis ton mode</h2>
+    <div class="mode-grid">
+        <div class="mode-card" data-mode="fast" onclick="selectMode('fast')">
+            <div class="mode-icon">🏎️</div>
+            <h3>Fast Run</h3>
+            <p>Le chemin le plus court vers le diplôme. Minimum de projets, maximum d'efficacité.</p>
+        </div>
+        <div class="mode-card" data-mode="opti" onclick="selectMode('opti')">
+            <div class="mode-icon">🎯</div>
+            <h3>Opti Run</h3>
+            <p>Le diplôme + un profil métier concret. Projets valorisés sur le marché du travail.</p>
+        </div>
+        <div class="mode-card" data-mode="iht" onclick="selectMode('iht')">
+            <div class="mode-icon">🏆</div>
+            <h3>I Have Time</h3>
+            <p>Le profil le plus puissant. Projets impressionnants et formateurs.</p>
+        </div>
+    </div>
+
+    <!-- ORIENTATION (visible uniquement en mode opti) -->
+    <div class="orientation-section" id="orientation-section">
+        <h2 class="section-title">💼 Ton orientation métier</h2>
+        <div class="orientation-grid">
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="DevOps / Cloud">☁️ DevOps / Cloud</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Cybersécurité">🔒 Cybersécurité</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Intelligence Artificielle / Data Science">🤖 IA / Data Science</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Développement Web">🌐 Développement Web</button>
+            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Systèmes / Embarqué / Kernel">⚙️ Systèmes / Kernel</button>
+        </div>
+    </div>
+
+    <!-- WORK SELECTOR -->
+    <div class="work-section" id="work-section">
+        <h2 class="section-title">💼 Ton expérience professionnelle</h2>
+        <p class="work-subtitle">L'algo gère les projets techniques — toi tu choisis ton parcours pro. <strong>2 Work Experience</strong> sont requises pour le RNCP.</p>
+        <div class="work-grid" id="work-grid">
+            <div class="loading"><div class="spinner"></div><br>Chargement...</div>
+        </div>
+    </div>
+
+    <!-- GENERATE BUTTON -->
+    <button class="generate-btn" id="generate-btn" onclick="generatePlan()" disabled>
+        🚀 Générer mon plan de route
+    </button>
+
+    <!-- RESULTS -->
+    <div class="results" id="results">
+        <h2 class="section-title" id="results-title">📋 Plan de route</h2>
+
+        <div class="results-header" id="results-header"></div>
+
+        <!-- WORK PROJECTS TABLE -->
+        <div class="work-results" id="work-results">
+            <h3 class="sub-title">💼 Parcours professionnel choisi</h3>
+            <table class="projects-table work-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Expérience</th>
+                        <th>XP</th>
+                        <th>Durée</th>
+                    </tr>
+                </thead>
+                <tbody id="work-body"></tbody>
+            </table>
+        </div>
+
+        <!-- TECHNICAL PROJECTS TABLE -->
+        <h3 class="sub-title">🔧 Projets techniques à valider</h3>
+        <table class="projects-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Projet</th>
+                    <th>XP</th>
+                    <th>Durée</th>
+                    <th>Tags RNCP</th>
+                    <th>Difficulté</th>
+                    <th>Techno / Valeur CV</th>
+                </tr>
+            </thead>
+            <tbody id="projects-body"></tbody>
+        </table>
+
+        <!-- SIMULATION -->
+        <div class="simulation" id="simulation">
+            <h3>🔮 Simulation — État après le plan</h3>
+            <div class="sim-grid" id="sim-grid"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

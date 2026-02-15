@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-🎮 42 RNCP PathFinder — Phase 2 : Application Web
+42 RNCP PathFinder -- Phase 2 : Application Web
 ===================================================
 
 Lance avec : python3 app.py
@@ -21,22 +21,22 @@ app = Flask(
 )
 
 # =============================================================
-# CHARGEMENT DES DONNÉES
+# CHARGEMENT DES DONNEES
 # =============================================================
 
 def charger_donnees():
-    """Charge data.json et retourne les données."""
+    """Charge data.json et retourne les donnees."""
     try:
         data_path = os.path.join(BASE_DIR, "data", "data.json")
         with open(data_path, "r", encoding="utf-8") as f:
             return json.load(f)
     except FileNotFoundError:
-        print("❌ data/data.json introuvable ! Lance d'abord scripts/fetch_data.py puis scripts/patch_tags.py")
+        print("data/data.json introuvable ! Lance d'abord scripts/fetch_data.py puis scripts/patch_tags.py")
         sys.exit(1)
 
 
 # =============================================================
-# RNCP REQUIREMENTS (copie de patch_tags.py pour référence)
+# RNCP REQUIREMENTS
 # =============================================================
 
 RNCP_REQUIREMENTS = {
@@ -97,29 +97,29 @@ RNCP_REQUIREMENTS = {
 }
 
 # =============================================================
-# DURÉES ESTIMÉES (en semaines)
+# DUREES ESTIMEES (en semaines)
 # =============================================================
 
 PROJECT_DURATIONS = {
-    # Work experiences (durées fixes)
-    "work-experience-i": 26,          # 6 mois
-    "work-experience-ii": 26,         # 6 mois
-    "startup-experience": 26,         # 6 mois
-    "apprenticeship-i": 52,           # 1 an
-    "apprentissage-1-an": 52,         # 1 an
-    "apprentissage-2-ans-2eme-annee": 104,  # 2 ans
+    # Work experiences (durees fixes)
+    "work-experience-i": 26,
+    "work-experience-ii": 26,
+    "startup-experience": 26,
+    "apprenticeship-i": 52,
+    "apprentissage-1-an": 52,
+    "apprentissage-2-ans-2eme-annee": 104,
     "fr-apprentissage-rncp-7-1-an": 52,
     "fr-apprentissage-rncp-7-2-ans": 104,
     "fr-alternance-rncp6-1-an": 52,
     "fr-alternance-rncp6-2-ans": 104,
     "fr-alternance-rncp7-1-an": 52,
     "fr-alternance-rncp7-2-ans": 104,
-    # Gros projets
+    # Gros projets (8-10 semaines)
     "kfs-1": 8, "kfs-2": 8, "kfs-3": 10, "kfs-4": 10, "kfs-5": 10,
     "kfs-6": 10, "kfs-7": 10, "kfs-8": 8, "kfs-9": 8, "kfs-x": 10,
     "gbmu": 8, "zappy": 6, "42sh": 6, "doom-nukem": 6, "rt": 6,
     "bomberman": 6, "override": 6, "rainfall": 4,
-    # Projets moyens
+    # Projets moyens (3-5 semaines)
     "hypertube": 4, "matcha": 4, "red-tetris": 3, "music-room": 4,
     "boot2root": 3, "pestilence": 5, "famine": 4, "ft_shield": 4,
     "woody-woodpacker": 3, "ft_nmap": 3, "ft_ssl_md5": 3,
@@ -127,25 +127,37 @@ PROJECT_DURATIONS = {
     "inception-of-things": 3, "cloud-1": 3, "taskmaster": 3,
     "multilayer-perceptron": 4, "gomoku": 4, "expert-system": 3,
     "little-penguin-1": 3, "libasm": 2, "nibbler": 3, "swingy": 3,
-    "fix-me": 3, "swifty-proteins": 3,
-    # Petits projets
+    "fix-me": 3, "swifty-proteins": 3, "open-project": 6,
+    "cow-neck-tid": 5, "leaffliction": 4, "learn2slither": 3,
+    "bgp-at-doors-of-autonomous-systems-is-simple": 4,
+    "ready-set-boole": 2, "matrix": 2,
+    # Petits projets (1-2 semaines)
     "snow-crash": 2, "darkly": 2, "ft_malcolm": 2, "ft_ping": 2,
     "ft_traceroute": 2, "ft_linear_regression": 1, "dslr": 2,
     "camagru": 3, "ft_linux": 2, "ft_script": 1, "ft_select": 2,
     "avaj-launcher": 1, "ft_hangouts": 2, "swifty-companion": 2,
     "ft_turing": 2, "ft_ality": 2, "h42n42": 2, "humangl": 2,
     "total-perspective-vortex": 2, "lem-ipc": 2,
+    # Piscines et modules
+    "piscine-ocaml": 2, "python-4-dod": 1, "data-science-4": 1,
+    "cybersecurity-vaccine-web": 1, "cybersecurity-arachnida-web": 1,
+    "cybersecurity-ft_otp-otp": 1, "cybersecurity-ft_onion-web": 1,
+    "cybersecurity-reverse-me-rev": 1, "cybersecurity-stockholm-malware": 1,
+    "cybersecurity-inquisitor-network": 1,
+    "ror-3-final": 3, "django-3-final": 3, "symfony-3-final": 3,
+    "piscine-ruby-on-rails": 2, "piscine-python-django": 2, "piscine-php-symfony": 2,
+    "krpsim": 3, "n-puzzle": 3, "rubik": 2,
 }
 
-DEFAULT_DURATION = 3  # semaines par défaut si pas dans le dict
+DEFAULT_DURATION = 3  # semaines par defaut si pas dans le dict
 
-# Options Work pour le sélecteur frontend
+# Options Work pour le selecteur frontend
 WORK_OPTIONS = [
     {
         "id": "2x-stage-6mois",
-        "label": "2× Stage 6 mois",
+        "label": "2x Stage 6 mois",
         "description": "Le plus rapide : 2 stages de 6 mois (Work Experience I + II)",
-        "icon": "⚡",
+        "icon": ">>",
         "projects": [
             {"slug": "work-experience-i", "name": "Work Experience I", "xp": 42000, "duration_weeks": 26},
             {"slug": "work-experience-ii", "name": "Work Experience II", "xp": 63000, "duration_weeks": 26},
@@ -156,7 +168,7 @@ WORK_OPTIONS = [
         "id": "alternance-1an",
         "label": "Alternance 1 an + Stage 6 mois",
         "description": "Alternance 1 an puis un stage",
-        "icon": "📋",
+        "icon": ">>",
         "projects": [
             {"slug": "fr-alternance-rncp7-1-an", "name": "Alternance RNCP 7 - 1 an", "xp": 90000, "duration_weeks": 52},
             {"slug": "work-experience-i", "name": "Work Experience I", "xp": 42000, "duration_weeks": 26},
@@ -166,8 +178,8 @@ WORK_OPTIONS = [
     {
         "id": "alternance-2ans",
         "label": "Alternance 2 ans",
-        "description": "Alternance 2 ans — compte pour 2 Work d'un coup",
-        "icon": "📅",
+        "description": "Alternance 2 ans -- compte pour 2 Work d'un coup",
+        "icon": ">>",
         "projects": [
             {"slug": "fr-alternance-rncp7-2-ans", "name": "Alternance RNCP 7 - 2 ans", "xp": 180000, "duration_weeks": 104},
         ],
@@ -177,8 +189,8 @@ WORK_OPTIONS = [
     {
         "id": "startup",
         "label": "Startup Experience + Stage 6 mois",
-        "description": "Créer ta boîte ou rejoindre une startup + un stage",
-        "icon": "🚀",
+        "description": "Creer ta boite ou rejoindre une startup + un stage",
+        "icon": ">>",
         "projects": [
             {"slug": "startup-experience", "name": "Startup Experience", "xp": 63000, "duration_weeks": 26},
             {"slug": "work-experience-i", "name": "Work Experience I", "xp": 42000, "duration_weeks": 26},
@@ -188,56 +200,218 @@ WORK_OPTIONS = [
 ]
 
 
-# Descriptions des projets pour le mode Opti / I Have Time
+# =============================================================
+# DESCRIPTIONS DES PROJETS — Complet par orientation metier
+# =============================================================
+
 PROJECT_DESCRIPTIONS = {
-    # Security
-    "snow-crash": {"difficulty": "Moyen", "tech": "Reverse eng., exploits", "cv_value": "Très bon pour Cybersécurité"},
-    "darkly": {"difficulty": "Moyen", "tech": "Web exploits, SQL injection", "cv_value": "Classique sécu web"},
-    "boot2root": {"difficulty": "Dur", "tech": "Pentest complet", "cv_value": "Impressionnant en sécu"},
-    "rainfall": {"difficulty": "Dur", "tech": "Buffer overflow, ASM", "cv_value": "Sécu bas niveau"},
-    "override": {"difficulty": "Dur", "tech": "Format string, ROP", "cv_value": "Sécu avancée"},
-    "ft_malcolm": {"difficulty": "Facile", "tech": "ARP spoofing, réseau", "cv_value": "Bon pour DevOps/Réseau"},
-    "ft_ssl_md5": {"difficulty": "Moyen", "tech": "Crypto, hashing", "cv_value": "Crypto appliquée"},
-    "woody-woodpacker": {"difficulty": "Dur", "tech": "ELF packing, ASM", "cv_value": "Impressionnant en sécu"},
-    "pestilence": {"difficulty": "Très dur", "tech": "Virus polymorphe", "cv_value": "Elite sécu"},
-    "famine": {"difficulty": "Dur", "tech": "Virus ELF", "cv_value": "Elite sécu"},
-    "ft_shield": {"difficulty": "Dur", "tech": "Daemon sécurisé", "cv_value": "Sécu système"},
-    # Unix & Kernel
-    "malloc": {"difficulty": "Dur", "tech": "Memory management", "cv_value": "Fondamental système"},
-    "nm": {"difficulty": "Moyen", "tech": "ELF parsing", "cv_value": "Compréhension binaires"},
-    "libasm": {"difficulty": "Moyen", "tech": "x86_64 Assembly", "cv_value": "Très rare et valorisé"},
-    "strace": {"difficulty": "Dur", "tech": "ptrace, syscalls", "cv_value": "Debug système avancé"},
+    # ===== SECURITY =====
+    "snow-crash": {"difficulty": "Moyen", "tech": "Reverse eng., exploits", "cv_value": "Tres bon pour Cybersecurite"},
+    "darkly": {"difficulty": "Moyen", "tech": "Web exploits, SQL injection", "cv_value": "Classique secu web"},
+    "boot2root": {"difficulty": "Dur", "tech": "Pentest complet", "cv_value": "Impressionnant en secu"},
+    "rainfall": {"difficulty": "Dur", "tech": "Buffer overflow, ASM", "cv_value": "Secu bas niveau"},
+    "override": {"difficulty": "Tres dur", "tech": "Format string, ROP", "cv_value": "Secu avancee + Suite"},
+    "ft_malcolm": {"difficulty": "Facile", "tech": "ARP spoofing, reseau", "cv_value": "Bon pour DevOps/Reseau"},
+    "ft_ssl_md5": {"difficulty": "Moyen", "tech": "Crypto, hashing", "cv_value": "Crypto appliquee"},
+    "woody-woodpacker": {"difficulty": "Dur", "tech": "ELF packing, ASM", "cv_value": "Impressionnant en secu"},
+    "pestilence": {"difficulty": "Tres dur", "tech": "Virus polymorphe", "cv_value": "Elite secu + Suite"},
+    "famine": {"difficulty": "Dur", "tech": "Virus ELF", "cv_value": "Elite secu"},
+    "ft_shield": {"difficulty": "Dur", "tech": "Daemon securise", "cv_value": "Secu systeme"},
+    # ===== UNIX & KERNEL =====
+    "malloc": {"difficulty": "Dur", "tech": "Memory management", "cv_value": "Fondamental systeme"},
+    "nm": {"difficulty": "Moyen", "tech": "ELF parsing", "cv_value": "Comprehension binaires"},
+    "libasm": {"difficulty": "Moyen", "tech": "x86_64 Assembly", "cv_value": "Tres rare et valorise"},
+    "strace": {"difficulty": "Dur", "tech": "ptrace, syscalls", "cv_value": "Debug systeme avance"},
     "little-penguin-1": {"difficulty": "Moyen", "tech": "Linux kernel module", "cv_value": "Kernel dev"},
-    "kfs-1": {"difficulty": "Très dur", "tech": "Kernel from scratch", "cv_value": "Exceptionnel"},
+    "kfs-1": {"difficulty": "Tres dur", "tech": "Kernel from scratch", "cv_value": "Exceptionnel"},
+    "kfs-2": {"difficulty": "Tres dur", "tech": "GDT, paging kernel", "cv_value": "Exceptionnel + Suite"},
+    "kfs-3": {"difficulty": "Tres dur", "tech": "Memory management kernel", "cv_value": "Exceptionnel"},
     "taskmaster": {"difficulty": "Moyen", "tech": "Process manager", "cv_value": "Bon pour DevOps"},
-    "matt-daemon": {"difficulty": "Dur", "tech": "Daemon, sockets", "cv_value": "Système avancé"},
-    # SysAdmin
+    "matt-daemon": {"difficulty": "Dur", "tech": "Daemon, sockets", "cv_value": "Systeme avance"},
+    "gbmu": {"difficulty": "Tres dur", "tech": "Emulateur Game Boy", "cv_value": "Systeme embarque elite"},
+    "zappy": {"difficulty": "Dur", "tech": "Serveur + client + IA", "cv_value": "Projet complet systeme"},
+    "ft_linux": {"difficulty": "Facile", "tech": "Linux From Scratch", "cv_value": "Comprehension OS"},
+    "ft_script": {"difficulty": "Facile", "tech": "Scripting systeme", "cv_value": "Admin systeme"},
+    "ft_select": {"difficulty": "Moyen", "tech": "Terminal, select()", "cv_value": "Programmation systeme"},
+    "lem-ipc": {"difficulty": "Moyen", "tech": "IPC, shared memory", "cv_value": "Communication inter-process"},
+    # ===== SYSADMIN =====
     "cloud-1": {"difficulty": "Moyen", "tech": "Docker, K8s, cloud", "cv_value": "Essentiel DevOps/Cloud"},
-    "ft_ping": {"difficulty": "Moyen", "tech": "ICMP, raw sockets", "cv_value": "Réseau bas niveau"},
-    "ft_traceroute": {"difficulty": "Moyen", "tech": "Traceroute, ICMP", "cv_value": "Réseau"},
-    "ft_nmap": {"difficulty": "Dur", "tech": "Port scanning", "cv_value": "Sécu réseau"},
-    "inception-of-things": {"difficulty": "Moyen", "tech": "K8s, Vagrant, ArgoCD", "cv_value": "Top DevOps/Cloud"},
-    # AI
+    "ft_ping": {"difficulty": "Moyen", "tech": "ICMP, raw sockets", "cv_value": "Reseau bas niveau"},
+    "ft_traceroute": {"difficulty": "Moyen", "tech": "Traceroute, ICMP", "cv_value": "Reseau"},
+    "ft_nmap": {"difficulty": "Dur", "tech": "Port scanning", "cv_value": "Secu reseau"},
+    "inception-of-things": {"difficulty": "Moyen", "tech": "K8s, Vagrant, ArgoCD", "cv_value": "Top DevOps/Cloud + Suite"},
+    "bgp-at-doors-of-autonomous-systems-is-simple": {"difficulty": "Dur", "tech": "BGP, routage", "cv_value": "Reseau avance + Suite"},
+    # ===== AI =====
     "ft_linear_regression": {"difficulty": "Facile", "tech": "ML basics, Python", "cv_value": "Introduction ML"},
     "dslr": {"difficulty": "Moyen", "tech": "Logistic regression", "cv_value": "Data Science"},
     "multilayer-perceptron": {"difficulty": "Dur", "tech": "Neural network from scratch", "cv_value": "Deep Learning"},
     "expert-system": {"difficulty": "Moyen", "tech": "Inference engine", "cv_value": "AI classique"},
-    # Web
+    "gomoku": {"difficulty": "Dur", "tech": "Min-max, alpha-beta", "cv_value": "Game AI impressionnant"},
+    "total-perspective-vortex": {"difficulty": "Moyen", "tech": "PCA, dimensionality reduction", "cv_value": "Data Science + Suite"},
+    "leaffliction": {"difficulty": "Moyen", "tech": "CNN, image classification", "cv_value": "Computer Vision"},
+    "cow-neck-tid": {"difficulty": "Dur", "tech": "Traitement signal/data", "cv_value": "Data Engineering"},
+    "learn2slither": {"difficulty": "Moyen", "tech": "Reinforcement learning", "cv_value": "RL applique"},
+    "krpsim": {"difficulty": "Moyen", "tech": "Optimisation, simulation", "cv_value": "Recherche operationnelle"},
+    "ready-set-boole": {"difficulty": "Moyen", "tech": "Logique booleenne, SAT", "cv_value": "Fondements maths/IA"},
+    "matrix": {"difficulty": "Moyen", "tech": "Algebre lineaire", "cv_value": "Fondements maths/ML"},
+    "python-4-dod": {"difficulty": "Moyen", "tech": "Python avance, decorateurs", "cv_value": "Python pro"},
+    "data-science-4": {"difficulty": "Moyen", "tech": "Data pipeline complet", "cv_value": "Data Engineering"},
+    # ===== WEB =====
     "camagru": {"difficulty": "Moyen", "tech": "PHP/JS fullstack", "cv_value": "Web classique"},
-    "matcha": {"difficulty": "Dur", "tech": "Fullstack, realtime", "cv_value": "Web avancé"},
+    "matcha": {"difficulty": "Dur", "tech": "Fullstack, realtime", "cv_value": "Web avance"},
     "hypertube": {"difficulty": "Dur", "tech": "Streaming, API", "cv_value": "Web complexe"},
     "red-tetris": {"difficulty": "Moyen", "tech": "React, Socket.io", "cv_value": "Frontend moderne"},
+    "music-room": {"difficulty": "Dur", "tech": "Fullstack + Mobile", "cv_value": "Web + Mobile complet"},
+    "h42n42": {"difficulty": "Moyen", "tech": "Haskell, fullstack", "cv_value": "Web + Functional"},
+    "ror-3-final": {"difficulty": "Moyen", "tech": "Ruby on Rails", "cv_value": "Backend Rails"},
+    "django-3-final": {"difficulty": "Moyen", "tech": "Python Django", "cv_value": "Backend Django"},
+    "symfony-3-final": {"difficulty": "Moyen", "tech": "PHP Symfony", "cv_value": "Backend Symfony"},
+    # ===== MOBILE =====
+    "ft_hangouts": {"difficulty": "Moyen", "tech": "Android/Kotlin", "cv_value": "Dev mobile Android"},
+    "swifty-companion": {"difficulty": "Moyen", "tech": "Swift, API 42", "cv_value": "Dev mobile iOS"},
+    "swifty-proteins": {"difficulty": "Dur", "tech": "Swift, 3D rendering", "cv_value": "iOS avance"},
+    # ===== OOP =====
+    "avaj-launcher": {"difficulty": "Facile", "tech": "Java, design patterns", "cv_value": "OOP fondamental"},
+    "swingy": {"difficulty": "Moyen", "tech": "Java, MVC, Swing", "cv_value": "Architecture MVC"},
+    "fix-me": {"difficulty": "Dur", "tech": "Java, protocole FIX", "cv_value": "Finance tech"},
+    "nibbler": {"difficulty": "Moyen", "tech": "C++, libs dynamiques", "cv_value": "C++ avance"},
+    "bomberman": {"difficulty": "Dur", "tech": "C++, game engine", "cv_value": "Game dev C++"},
+    # ===== FUNCTIONAL =====
+    "ft_turing": {"difficulty": "Moyen", "tech": "Machine de Turing, OCaml/Haskell", "cv_value": "Theorie CS"},
+    "ft_ality": {"difficulty": "Moyen", "tech": "Automates, parseur", "cv_value": "Theorie des langages"},
+    "piscine-ocaml": {"difficulty": "Moyen", "tech": "OCaml complet", "cv_value": "Programmation fonctionnelle"},
+    # ===== COMMON =====
+    "humangl": {"difficulty": "Moyen", "tech": "OpenGL, animation", "cv_value": "Graphisme 3D + Suite"},
+    "open-project": {"difficulty": "Variable", "tech": "Projet libre", "cv_value": "Initiative personnelle"},
 }
 
 
 # =============================================================
-# ALGORITHME D'OPTIMISATION
+# PROJETS "MOST WORTH" PAR ORIENTATION METIER
 # =============================================================
+# Classement des projets les plus rentables par corps de metier,
+# tenant compte du ratio XP/temps, multi-tags, valeur CV, et
+# pertinence technique pour le marche du travail 2025-2026.
+
+BEST_PROJECTS_BY_ORIENTATION = {
+    "DevOps / Cloud": {
+        "tier_s": [  # Absolument incontournables
+            ("inception-of-things", "K8s + Vagrant + ArgoCD. SUITE + GROUP + SYSADMIN. Le projet DevOps ultime de 42."),
+            ("cloud-1", "Docker + K8s + deploiement cloud. GROUP + SYSADMIN. Essentiel."),
+            ("taskmaster", "Process manager. GROUP + UNIX + SYSADMIN + IMPERATIVE. 4 tags d'un coup !"),
+        ],
+        "tier_a": [  # Tres bons choix
+            ("ft_nmap", "Port scanning reseau. GROUP + SYSADMIN. Secu reseau valorise en DevOps."),
+            ("bgp-at-doors-of-autonomous-systems-is-simple", "BGP routing. GROUP + SUITE + SYSADMIN. Reseau avance."),
+            ("ft_ping", "ICMP bas niveau. SYSADMIN. Rapide a faire, comprehension reseau."),
+            ("ft_traceroute", "Traceroute. SYSADMIN. Rapide, bon complement ft_ping."),
+        ],
+        "tier_b": [  # Bons choix si besoin de plus
+            ("darkly", "Web exploits. 6 tags ! GROUP+SECURITY+WEB+IMPERATIVE+OOP. Le roi du multi-tag."),
+            ("snow-crash", "CTF-style. GROUP+SECURITY+IMPERATIVE. Secu pour DevSecOps."),
+            ("matt-daemon", "Daemon C. GROUP+UNIX+IMPERATIVE. Comprehension systeme."),
+        ],
+    },
+    "Cybersecurite": {
+        "tier_s": [
+            ("override", "Format string + ROP. GROUP+SUITE+SECURITY+IMPERATIVE. 35700 XP !"),
+            ("rainfall", "Buffer overflow. GROUP+SECURITY+IMPERATIVE. 25200 XP. Classique secu."),
+            ("boot2root", "Pentest complet. GROUP+SECURITY+IMPERATIVE. Tres impressionnant."),
+        ],
+        "tier_a": [
+            ("pestilence", "Virus polymorphe. GROUP+SUITE+SECURITY+IMPERATIVE. Elite."),
+            ("darkly", "Web exploits. 6 tags. GROUP+SECURITY+WEB+IMPERATIVE+OOP."),
+            ("snow-crash", "CTF exploits. GROUP+SECURITY+IMPERATIVE. Bon ratio XP/temps."),
+            ("woody-woodpacker", "ELF packing. GROUP+SECURITY+IMPERATIVE. Impressionnant."),
+            ("famine", "Virus ELF. GROUP+SECURITY+IMPERATIVE. Secu avancee."),
+        ],
+        "tier_b": [
+            ("ft_shield", "Daemon securise. GROUP+SECURITY+IMPERATIVE."),
+            ("ft_ssl_md5", "Crypto. SECURITY+IMPERATIVE. Hashing from scratch."),
+            ("ft_malcolm", "ARP spoofing. SECURITY+IMPERATIVE. Rapide a faire."),
+            ("ft_nmap", "Port scanning. GROUP+SYSADMIN. Utile pour la secu reseau."),
+        ],
+    },
+    "Intelligence Artificielle / Data Science": {
+        "tier_s": [
+            ("gomoku", "Game AI min-max. GROUP+AI. 25200 XP. Impressionnant."),
+            ("multilayer-perceptron", "Neural network from scratch. AI. Deep learning."),
+            ("total-perspective-vortex", "PCA + ML. SUITE+AI. Suite = bonus RNCP."),
+        ],
+        "tier_a": [
+            ("expert-system", "Moteur inference. GROUP+AI. IA classique."),
+            ("dslr", "Logistic regression. GROUP+AI. Data science."),
+            ("leaffliction", "CNN image classif. GROUP+AI. Computer vision."),
+            ("cow-neck-tid", "Data engineering. GROUP+AI. 20000 XP."),
+            ("krpsim", "Optimisation. GROUP+AI. Recherche operationnelle."),
+        ],
+        "tier_b": [
+            ("ft_linear_regression", "ML basics. AI. Rapide, 1 semaine."),
+            ("learn2slither", "Reinforcement learning. AI. RL applique."),
+            ("ready-set-boole", "Logique, SAT. AI. Fondements maths."),
+            ("matrix", "Algebre lineaire. AI. Fondements ML."),
+            ("data-science-4", "Pipeline data. AI. Data engineering."),
+        ],
+    },
+    "Developpement Web": {
+        "tier_s": [
+            ("hypertube", "Streaming fullstack. GROUP+WEB+WEB-DB+OOP. 15750 XP. 4 tags !"),
+            ("music-room", "Web+Mobile fullstack. GROUP+WEB+WEB-DB+MOBILE. 25200 XP. 4 tags !"),
+            ("matcha", "Dating app fullstack. GROUP+WEB+WEB-DB+OOP. 4 tags, tres complet."),
+        ],
+        "tier_a": [
+            ("red-tetris", "React+Socket.io. GROUP+WEB+WEB-DB+OOP. Frontend moderne."),
+            ("darkly", "Web exploits. 6 tags. Secu web indispensable."),
+            ("h42n42", "Haskell web. WEB+WEB-DB+FUNCTIONAL+OOP. 4 tags !"),
+            ("camagru", "PHP fullstack. WEB+WEB-DB+OOP. Rapide a faire."),
+        ],
+        "tier_b": [
+            ("django-3-final", "Python Django. WEB+WEB-DB+OOP. Backend Python."),
+            ("ror-3-final", "Ruby on Rails. WEB+WEB-DB+OOP. Backend Rails."),
+            ("symfony-3-final", "PHP Symfony. WEB+WEB-DB+OOP. Backend PHP."),
+        ],
+    },
+    "Systemes / Embarque / Kernel": {
+        "tier_s": [
+            ("gbmu", "Emulateur Game Boy. GROUP+UNIX+IMPERATIVE. 31500 XP. Elite."),
+            ("kfs-1", "Kernel from scratch. GROUP+UNIX+IMPERATIVE. Exceptionnel."),
+            ("kfs-2", "Kernel paging. GROUP+SUITE+UNIX+IMPERATIVE. Suite en plus !"),
+            ("zappy", "Serveur+client+IA. GROUP+UNIX+IMPERATIVE. 25200 XP."),
+        ],
+        "tier_a": [
+            ("malloc", "Memory management. UNIX+IMPERATIVE. Fondamental."),
+            ("strace", "ptrace syscalls. UNIX+IMPERATIVE. Debug avance."),
+            ("little-penguin-1", "Linux kernel module. UNIX+IMPERATIVE. Kernel dev."),
+            ("matt-daemon", "Daemon C. GROUP+UNIX+IMPERATIVE. Systeme avance."),
+            ("taskmaster", "Process manager. GROUP+UNIX+SYSADMIN+IMPERATIVE. 4 tags !"),
+        ],
+        "tier_b": [
+            ("nm", "ELF parsing. UNIX+IMPERATIVE. Comprendre les binaires."),
+            ("libasm", "Assembly x86_64. UNIX+IMPERATIVE. Rare et valorise."),
+            ("lem-ipc", "IPC shared memory. UNIX+IMPERATIVE. Inter-process."),
+            ("ft_linux", "Linux From Scratch. UNIX+IMPERATIVE. Rapide."),
+        ],
+    },
+}
+
+
+# =============================================================
+# ALGORITHME D'OPTIMISATION (v2 -- corrige et optimise)
+# =============================================================
+
+def _normalize_slug(slug):
+    """Normalise un slug pour comparaison."""
+    s = slug.lower().strip()
+    for prefix in ["42cursus-", "[deprecated]-", "[deprecated] "]:
+        if s.startswith(prefix):
+            s = s[len(prefix):]
+    return s
+
 
 def calculer_gaps(data, rncp_name):
     """
-    Calcule les gaps entre l'état actuel de l'étudiant et les requirements RNCP.
-    Retourne un dict avec pour chaque tag : {required_xp, current_xp, gap_xp, required_count, current_count, gap_count}
+    Calcule les gaps entre l'etat actuel de l'etudiant et les requirements RNCP.
+    Retourne un dict avec pour chaque tag : gap_xp, gap_count, etc.
     """
     reqs = RNCP_REQUIREMENTS[rncp_name]
     xp_par_tag = data.get("xp_par_tag", {})
@@ -253,7 +427,7 @@ def calculer_gaps(data, rncp_name):
         "tags": {}
     }
 
-    # Tags communs (Group, Work, Suite) — seulement du count
+    # Tags communs (Group, Work, Suite) -- seulement du count
     for tag, req in reqs["common"].items():
         current_count = count_par_tag.get(tag, 0)
         gaps["tags"][tag] = {
@@ -265,7 +439,7 @@ def calculer_gaps(data, rncp_name):
             "gap_count": max(0, req["count"] - current_count),
         }
 
-    # Tags de spécialisation (XP + count)
+    # Tags de specialisation (XP + count)
     for tag, req in reqs["specializations"].items():
         current_xp = xp_par_tag.get(tag, 0)
         current_count = count_par_tag.get(tag, 0)
@@ -284,11 +458,15 @@ def calculer_gaps(data, rncp_name):
 def trouver_projets_candidats(data, rncp_name):
     """
     Trouve tous les projets qui peuvent contribuer aux gaps du RNCP choisi.
-    Exclut les projets déjà validés.
+    Exclut les projets deja valides, les exams, et les Work purs.
     """
     reqs = RNCP_REQUIREMENTS[rncp_name]
     tous_les_projets = data.get("tous_les_projets", {})
-    projets_valides_slugs = {p["slug"] for p in data.get("projets_valides", [])}
+
+    # Pre-normaliser les slugs valides pour une recherche O(1)
+    projets_valides_norm = set()
+    for p in data.get("projets_valides", []):
+        projets_valides_norm.add(_normalize_slug(p["slug"]))
 
     # Tags pertinents pour ce RNCP
     tags_pertinents = set(reqs["common"].keys()) | set(reqs["specializations"].keys())
@@ -300,45 +478,36 @@ def trouver_projets_candidats(data, rncp_name):
         xp = projet.get("xp", 0)
         tags_xp_only = projet.get("tags_xp_only", [])
 
-        # Normaliser le slug pour comparaison
-        norm_slug = slug.lower().strip()
-        for prefix in ["42cursus-", "[deprecated]-", "[deprecated] "]:
-            if norm_slug.startswith(prefix):
-                norm_slug = norm_slug[len(prefix):]
+        norm_slug = _normalize_slug(slug)
 
-        # Exclure les projets Work — l'utilisateur les choisit lui-même
-        if "Work" in tags and len([t for t in tags if t != "Work"]) == 0:
+        # Exclure les projets Work purs (l'utilisateur les choisit)
+        non_work_tags = [t for t in tags if t != "Work"]
+        if "Work" in tags and len(non_work_tags) == 0:
             continue
 
-        # Vérifier si déjà validé
-        deja_valide = False
-        for vs in projets_valides_slugs:
-            vs_norm = vs.lower().strip()
-            for prefix in ["42cursus-", "[deprecated]-", "[deprecated] "]:
-                if vs_norm.startswith(prefix):
-                    vs_norm = vs_norm[len(prefix):]
-            if norm_slug == vs_norm:
-                deja_valide = True
-                break
-
-        if deja_valide:
+        # Exclure les projets deja valides (recherche O(1))
+        if norm_slug in projets_valides_norm:
             continue
 
         # Exclure les exams
-        if projet.get("exam", False):
-            continue
-        if "exam" in slug.lower():
+        if projet.get("exam", False) or "exam" in slug.lower():
             continue
 
-        # Garder seulement les projets qui ont au moins un tag pertinent
+        # Exclure les sous-projets administratifs (contract upload, duration, evaluation, etc.)
+        skip_keywords = ["contract-upload", "duration", "mid-evaluation", "final-evaluation",
+                         "peer-video", "begin-evaluation", "annual-evaluation", "define-your-subject",
+                         "complete-the-project"]
+        if any(kw in norm_slug for kw in skip_keywords):
+            continue
+
+        # Garder seulement les projets avec au moins un tag pertinent
         tags_utiles = [t for t in tags if t in tags_pertinents]
         if not tags_utiles:
             continue
 
-        # Calculer combien de tags RNCP ce projet couvre
-        tags_count = []  # Tags qui comptent pour le count
-        tags_xp = []     # Tags qui comptent pour l'XP
-
+        # Separer tags count vs tags xp-only
+        tags_count = []
+        tags_xp = []
         for tag in tags_utiles:
             tags_xp.append(tag)
             if tag not in tags_xp_only:
@@ -350,6 +519,7 @@ def trouver_projets_candidats(data, rncp_name):
             "id": pid,
             "name": projet.get("name", "?"),
             "slug": slug,
+            "norm_slug": norm_slug,
             "xp": xp,
             "tags": tags,
             "tags_utiles": tags_utiles,
@@ -363,269 +533,323 @@ def trouver_projets_candidats(data, rncp_name):
     return candidats
 
 
+def _has_remaining_gaps(gaps_restants):
+    """Verifie s'il reste des gaps a combler."""
+    for tag, info in gaps_restants.items():
+        if info["gap_xp"] > 0 or info["gap_count"] > 0:
+            return True
+    return False
+
+
+def _apply_selection(gaps_restants, projet):
+    """Met a jour les gaps apres selection d'un projet."""
+    for tag in projet["tags_utiles"]:
+        if tag in gaps_restants:
+            gaps_restants[tag]["gap_xp"] = max(0, gaps_restants[tag]["gap_xp"] - projet["xp"])
+            if tag in projet["tags_count"]:
+                gaps_restants[tag]["gap_count"] = max(0, gaps_restants[tag]["gap_count"] - 1)
+
+
+def _calc_gap_score(candidat, gaps_restants):
+    """
+    Calcule le score d'utilite d'un candidat par rapport aux gaps restants.
+    Retourne (score_total, nb_gaps_combles) pour un scoring precis.
+    """
+    score = 0
+    nb_gaps_combles = 0
+
+    for tag in candidat["tags_utiles"]:
+        if tag not in gaps_restants:
+            continue
+        gap = gaps_restants[tag]
+
+        # Score XP : combien ce projet comble effectivement le gap
+        if gap["gap_xp"] > 0:
+            contribution_xp = min(candidat["xp"], gap["gap_xp"])
+            score += contribution_xp
+            if contribution_xp > 0:
+                nb_gaps_combles += 1
+
+        # Score count : bonus tres fort pour combler un gap de count
+        if gap["gap_count"] > 0 and tag in candidat["tags_count"]:
+            score += 20000  # Priorite absolue aux gaps de count
+            nb_gaps_combles += 1
+
+    return score, nb_gaps_combles
+
+
 def fast_run(data, rncp_name):
     """
-    🏎️ Fast Run — Chemin le plus court vers le diplôme.
-    Priorité : projets multi-tags, puis ratio XP/difficulté.
+    Fast Run -- Chemin le plus court vers le diplome.
+
+    Strategie optimisee :
+    1. Priorite absolue aux projets qui comblent des gaps de COUNT
+    2. A utilite egale, preferer le ratio XP_utile / duree le plus haut
+    3. Bonus multi-tags : un projet qui comble 3 gaps vaut mieux que 3 projets
     """
     gaps = calculer_gaps(data, rncp_name)
     candidats = trouver_projets_candidats(data, rncp_name)
 
-    # Trier par : nombre de tags utiles (desc), puis XP (desc)
-    candidats.sort(key=lambda p: (p["nb_tags_utiles"], p["xp"]), reverse=True)
-
+    selectionnes_ids = set()
     selectionnes = []
     gaps_restants = {tag: dict(info) for tag, info in gaps["tags"].items()}
 
-    # Work est géré par l'utilisateur, on neutralise le gap
+    # Work gere par l'utilisateur
     if "Work" in gaps_restants:
         gaps_restants["Work"]["gap_count"] = 0
         gaps_restants["Work"]["gap_xp"] = 0
 
-    # Tant qu'il reste des gaps à combler
-    max_iter = 100
-    iteration = 0
-    while iteration < max_iter:
-        iteration += 1
-
-        # Vérifier s'il reste des gaps
-        has_gap = False
-        for tag, info in gaps_restants.items():
-            if info["gap_xp"] > 0 or info["gap_count"] > 0:
-                has_gap = True
-                break
-        if not has_gap:
+    max_iter = len(candidats) + 1
+    for _ in range(max_iter):
+        if not _has_remaining_gaps(gaps_restants):
             break
 
-        # Trouver le meilleur candidat
         meilleur = None
         meilleur_score = -1
 
         for c in candidats:
-            if c in selectionnes:
+            if c["id"] in selectionnes_ids:
                 continue
 
-            score = 0
-            for tag in c["tags_utiles"]:
-                if tag in gaps_restants:
-                    if gaps_restants[tag]["gap_xp"] > 0:
-                        # Score basé sur combien ce projet comble le gap XP
-                        score += min(c["xp"], gaps_restants[tag]["gap_xp"])
-                    if gaps_restants[tag]["gap_count"] > 0 and tag in c["tags_count"]:
-                        score += 10000  # Bonus fort pour combler un gap de count
+            gap_score, nb_gaps = _calc_gap_score(c, gaps_restants)
+
+            # Pas d'utilite = pas selectionne (evite les projets inutiles)
+            if gap_score <= 0:
+                continue
+
+            # Score final = utilite du gap / duree (efficacite temporelle)
+            # + bonus multi-tags (combler plusieurs gaps d'un coup)
+            duration = max(1, c["duration_weeks"])
+            efficiency = gap_score / duration
+            multi_tag_bonus = nb_gaps * 5000  # Bonus par gap comble
+
+            score = efficiency + multi_tag_bonus
 
             if score > meilleur_score:
                 meilleur_score = score
                 meilleur = c
 
-        if not meilleur or meilleur_score <= 0:
+        if not meilleur:
             break
 
         selectionnes.append(meilleur)
-
-        # Mettre à jour les gaps
-        for tag in meilleur["tags_utiles"]:
-            if tag in gaps_restants:
-                gaps_restants[tag]["gap_xp"] = max(0, gaps_restants[tag]["gap_xp"] - meilleur["xp"])
-                if tag in meilleur["tags_count"]:
-                    gaps_restants[tag]["gap_count"] = max(0, gaps_restants[tag]["gap_count"] - 1)
+        selectionnes_ids.add(meilleur["id"])
+        _apply_selection(gaps_restants, meilleur)
 
     return selectionnes, gaps, gaps_restants
 
 
 def opti_run(data, rncp_name, orientation="DevOps / Cloud"):
     """
-    🎯 Opti Run — Diplôme + profil métier concret.
-    Favorise les projets pertinents pour l'orientation choisie.
+    Opti Run -- Diplome + profil metier concret.
+
+    Strategie optimisee :
+    1. SEULS les projets qui comblent un gap reel sont eligibles
+    2. Parmi ceux-la, bonus d'orientation pour departager
+    3. L'orientation ne peut PAS faire selectionner un projet inutile
     """
-    # Bonus par orientation métier
+    # Bonus par orientation metier (valeurs 0-100)
     ORIENTATION_BONUS = {
         "DevOps / Cloud": {
-            "cloud-1": 50, "inception-of-things": 50, "taskmaster": 40,
-            "ft_ping": 20, "ft_traceroute": 20, "ft_nmap": 30,
-            "automaticdirectory": 30, "administrativedirectory": 30,
-            "accessibledirectory": 25, "activediscovery": 25,
+            "cloud-1": 90, "inception-of-things": 95, "taskmaster": 85,
+            "ft_ping": 40, "ft_traceroute": 40, "ft_nmap": 70,
+            "bgp-at-doors-of-autonomous-systems-is-simple": 80,
+            "automaticdirectory": 50, "administrativedirectory": 50,
+            "accessibledirectory": 45, "activediscovery": 45,
+            "darkly": 30, "snow-crash": 25, "matt-daemon": 55,
+            "malloc": 30, "strace": 35,
         },
-        "Cybersécurité": {
-            "darkly": 50, "snow-crash": 50, "boot2root": 50,
-            "rainfall": 40, "override": 40, "ft_malcolm": 30,
-            "ft_ssl_md5": 30, "woody-woodpacker": 40, "ft_shield": 35,
-            "pestilence": 45, "famine": 40, "ft_nmap": 35,
+        "Cybersecurite": {
+            "override": 95, "rainfall": 90, "boot2root": 90,
+            "pestilence": 85, "darkly": 80, "snow-crash": 75,
+            "woody-woodpacker": 80, "famine": 80, "ft_shield": 70,
+            "ft_ssl_md5": 65, "ft_malcolm": 55, "ft_nmap": 60,
+            "inception-of-things": 30, "cloud-1": 25,
         },
         "Intelligence Artificielle / Data Science": {
-            "ft_linear_regression": 30, "dslr": 40,
-            "multilayer-perceptron": 50, "expert-system": 35,
-            "total-perspective-vortex": 40, "leaffliction": 35,
-            "gomoku": 40, "learn2slither": 35,
+            "gomoku": 95, "multilayer-perceptron": 90,
+            "total-perspective-vortex": 85, "expert-system": 75,
+            "dslr": 70, "leaffliction": 80, "cow-neck-tid": 75,
+            "krpsim": 65, "learn2slither": 70,
+            "ft_linear_regression": 55, "ready-set-boole": 50,
+            "matrix": 50, "data-science-4": 60, "python-4-dod": 55,
         },
-        "Développement Web": {
-            "camagru": 30, "matcha": 45, "hypertube": 50,
-            "red-tetris": 40, "music-room": 35, "darkly": 20,
-            "tokenizer": 30, "tokenizeart": 30,
+        "Developpement Web": {
+            "hypertube": 95, "music-room": 90, "matcha": 90,
+            "red-tetris": 80, "h42n42": 70, "darkly": 60,
+            "camagru": 55, "django-3-final": 65, "ror-3-final": 60,
+            "symfony-3-final": 60,
         },
-        "Systèmes / Embarqué / Kernel": {
-            "malloc": 50, "nm": 35, "libasm": 40, "strace": 45,
-            "little-penguin-1": 50, "kfs-1": 50, "kfs-2": 50,
-            "matt-daemon": 40, "gbmu": 45, "taskmaster": 35,
+        "Systemes / Embarque / Kernel": {
+            "gbmu": 95, "kfs-1": 95, "kfs-2": 90, "kfs-3": 85,
+            "zappy": 85, "malloc": 90, "strace": 85,
+            "little-penguin-1": 80, "matt-daemon": 75,
+            "taskmaster": 70, "nm": 65, "libasm": 70,
+            "lem-ipc": 60, "ft_linux": 45, "ft_select": 50,
         },
     }
 
-    bonus = ORIENTATION_BONUS.get(orientation, {})
+    bonus_map = ORIENTATION_BONUS.get(orientation, {})
 
     gaps = calculer_gaps(data, rncp_name)
     candidats = trouver_projets_candidats(data, rncp_name)
 
-    # Ajouter le score d'orientation à chaque candidat
+    # Pre-calculer le score d'orientation pour chaque candidat
     for c in candidats:
-        norm_slug = c["slug"].lower().strip()
-        for prefix in ["42cursus-", "[deprecated]-"]:
-            if norm_slug.startswith(prefix):
-                norm_slug = norm_slug[len(prefix):]
-        c["orientation_score"] = bonus.get(norm_slug, 0)
+        c["orientation_score"] = bonus_map.get(c["norm_slug"], 0)
 
-    # Trier par : orientation_score (desc), nb_tags (desc), xp (desc)
-    candidats.sort(key=lambda p: (p["orientation_score"], p["nb_tags_utiles"], p["xp"]), reverse=True)
-
+    selectionnes_ids = set()
     selectionnes = []
     gaps_restants = {tag: dict(info) for tag, info in gaps["tags"].items()}
 
-    # Work est géré par l'utilisateur, on neutralise le gap
     if "Work" in gaps_restants:
         gaps_restants["Work"]["gap_count"] = 0
         gaps_restants["Work"]["gap_xp"] = 0
 
-    max_iter = 100
-    iteration = 0
-    while iteration < max_iter:
-        iteration += 1
-
-        has_gap = False
-        for tag, info in gaps_restants.items():
-            if info["gap_xp"] > 0 or info["gap_count"] > 0:
-                has_gap = True
-                break
-        if not has_gap:
+    max_iter = len(candidats) + 1
+    for _ in range(max_iter):
+        if not _has_remaining_gaps(gaps_restants):
             break
 
         meilleur = None
         meilleur_score = -1
 
         for c in candidats:
-            if c in selectionnes:
+            if c["id"] in selectionnes_ids:
                 continue
 
-            score = c["orientation_score"] * 100  # Pondérer l'orientation
-            for tag in c["tags_utiles"]:
-                if tag in gaps_restants:
-                    if gaps_restants[tag]["gap_xp"] > 0:
-                        score += min(c["xp"], gaps_restants[tag]["gap_xp"])
-                    if gaps_restants[tag]["gap_count"] > 0 and tag in c["tags_count"]:
-                        score += 10000
+            gap_score, nb_gaps = _calc_gap_score(c, gaps_restants)
+
+            # CRUCIAL : seuls les projets avec utilite reelle sont eligibles
+            if gap_score <= 0:
+                continue
+
+            # Score = gap_score + bonus orientation (plafonne pour ne pas
+            # dominer le gap_score quand celui-ci est grand)
+            orientation_bonus = c["orientation_score"] * 200
+            duration = max(1, c["duration_weeks"])
+            multi_tag_bonus = nb_gaps * 5000
+
+            score = (gap_score + orientation_bonus) / duration + multi_tag_bonus
 
             if score > meilleur_score:
                 meilleur_score = score
                 meilleur = c
 
-        if not meilleur or meilleur_score <= 0:
+        if not meilleur:
             break
 
         selectionnes.append(meilleur)
-
-        for tag in meilleur["tags_utiles"]:
-            if tag in gaps_restants:
-                gaps_restants[tag]["gap_xp"] = max(0, gaps_restants[tag]["gap_xp"] - meilleur["xp"])
-                if tag in meilleur["tags_count"]:
-                    gaps_restants[tag]["gap_count"] = max(0, gaps_restants[tag]["gap_count"] - 1)
+        selectionnes_ids.add(meilleur["id"])
+        _apply_selection(gaps_restants, meilleur)
 
     return selectionnes, gaps, gaps_restants
 
 
 def i_have_time_run(data, rncp_name):
     """
-    🏆 I Have Time Run — Profil le plus puissant possible.
-    Prend les projets les plus formateurs et impressionnants.
+    I Have Time Run -- Profil le plus puissant possible.
+
+    Strategie optimisee :
+    1. D'abord combler tous les gaps RNCP
+    2. Parmi les projets utiles, preferer les plus formateurs/impressionnants
+    3. Apres gaps combles, ajouter des projets bonus a haute valeur formative
     """
-    # Score de "puissance" de chaque projet
+    # Score de "puissance" de chaque projet (0-100)
     POWER_SCORES = {
-        "kfs-1": 100, "kfs-2": 100, "malloc": 90, "strace": 85,
-        "little-penguin-1": 80, "boot2root": 85, "darkly": 70,
-        "snow-crash": 65, "rainfall": 80, "override": 80,
-        "ft_ssl_md5": 60, "pestilence": 95, "famine": 85,
-        "woody-woodpacker": 80, "ft_shield": 75, "matt-daemon": 70,
-        "nm": 60, "libasm": 65, "ft_nmap": 70, "cloud-1": 75,
-        "inception-of-things": 80, "taskmaster": 65,
-        "multilayer-perceptron": 85, "expert-system": 60,
-        "dslr": 55, "gomoku": 70, "ft_linear_regression": 40,
-        "hypertube": 75, "matcha": 65, "red-tetris": 55,
-        "camagru": 45, "gbmu": 90, "ft_ping": 40,
-        "ft_traceroute": 40, "ft_malcolm": 50,
-        "automaticdirectory": 55, "administrativedirectory": 55,
+        # Tier S (90-100) : projets exceptionnels
+        "kfs-1": 100, "kfs-2": 98, "kfs-3": 97, "gbmu": 95,
+        "override": 95, "pestilence": 93, "rainfall": 92,
+        "zappy": 90, "malloc": 90, "multilayer-perceptron": 90,
+        # Tier A (75-89) : projets tres impressionnants
+        "strace": 88, "boot2root": 87, "famine": 85,
+        "inception-of-things": 85, "woody-woodpacker": 83,
+        "gomoku": 82, "little-penguin-1": 80, "ft_shield": 80,
+        "hypertube": 80, "matt-daemon": 78, "cloud-1": 78,
+        "ft_nmap": 77, "music-room": 76, "cow-neck-tid": 75,
+        "bgp-at-doors-of-autonomous-systems-is-simple": 75,
+        # Tier B (60-74) : bons projets
+        "total-perspective-vortex": 72, "darkly": 72,
+        "matcha": 70, "leaffliction": 70, "snow-crash": 68,
+        "libasm": 67, "taskmaster": 67, "expert-system": 65,
+        "nm": 65, "red-tetris": 63, "ft_ssl_md5": 62,
+        "dslr": 60, "krpsim": 60, "bomberman": 60,
+        # Tier C (40-59) : projets corrects
+        "ft_malcolm": 55, "h42n42": 55, "ft_ping": 50,
+        "ft_traceroute": 50, "camagru": 50, "nibbler": 50,
+        "lem-ipc": 48, "fix-me": 48, "swingy": 45,
+        "learn2slither": 55, "ready-set-boole": 45, "matrix": 45,
+        "ft_linear_regression": 42, "ft_linux": 40,
+        "humangl": 45, "avaj-launcher": 40,
     }
 
     gaps = calculer_gaps(data, rncp_name)
     candidats = trouver_projets_candidats(data, rncp_name)
 
     for c in candidats:
-        norm_slug = c["slug"].lower().strip()
-        for prefix in ["42cursus-", "[deprecated]-"]:
-            if norm_slug.startswith(prefix):
-                norm_slug = norm_slug[len(prefix):]
-        c["power_score"] = POWER_SCORES.get(norm_slug, 20)
+        c["power_score"] = POWER_SCORES.get(c["norm_slug"], 25)
 
-    # Trier par power_score desc
-    candidats.sort(key=lambda p: (p["power_score"], p["nb_tags_utiles"], p["xp"]), reverse=True)
-
+    selectionnes_ids = set()
     selectionnes = []
     gaps_restants = {tag: dict(info) for tag, info in gaps["tags"].items()}
 
-    # Work est géré par l'utilisateur, on neutralise le gap
     if "Work" in gaps_restants:
         gaps_restants["Work"]["gap_count"] = 0
         gaps_restants["Work"]["gap_xp"] = 0
 
-    # Prendre plus de projets que nécessaire pour un profil solide
-    max_iter = 150
-    iteration = 0
-    while iteration < max_iter:
-        iteration += 1
-
-        has_gap = False
-        for tag, info in gaps_restants.items():
-            if info["gap_xp"] > 0 or info["gap_count"] > 0:
-                has_gap = True
-                break
-        if not has_gap:
+    # Phase 1 : Combler tous les gaps avec les projets les plus puissants
+    max_iter = len(candidats) + 1
+    for _ in range(max_iter):
+        if not _has_remaining_gaps(gaps_restants):
             break
 
         meilleur = None
         meilleur_score = -1
 
         for c in candidats:
-            if c in selectionnes:
+            if c["id"] in selectionnes_ids:
                 continue
 
-            score = c["power_score"] * 50
-            for tag in c["tags_utiles"]:
-                if tag in gaps_restants:
-                    if gaps_restants[tag]["gap_xp"] > 0:
-                        score += min(c["xp"], gaps_restants[tag]["gap_xp"])
-                    if gaps_restants[tag]["gap_count"] > 0 and tag in c["tags_count"]:
-                        score += 10000
+            gap_score, nb_gaps = _calc_gap_score(c, gaps_restants)
+            if gap_score <= 0:
+                continue
+
+            # Score = utilite gap * power_score
+            # Le power_score departage les projets a utilite similaire
+            power = c["power_score"]
+            multi_tag_bonus = nb_gaps * 5000
+
+            score = gap_score + power * 100 + multi_tag_bonus
 
             if score > meilleur_score:
                 meilleur_score = score
                 meilleur = c
 
-        if not meilleur or meilleur_score <= 0:
+        if not meilleur:
             break
 
         selectionnes.append(meilleur)
+        selectionnes_ids.add(meilleur["id"])
+        _apply_selection(gaps_restants, meilleur)
 
-        for tag in meilleur["tags_utiles"]:
-            if tag in gaps_restants:
-                gaps_restants[tag]["gap_xp"] = max(0, gaps_restants[tag]["gap_xp"] - meilleur["xp"])
-                if tag in meilleur["tags_count"]:
-                    gaps_restants[tag]["gap_count"] = max(0, gaps_restants[tag]["gap_count"] - 1)
+    # Phase 2 : Ajouter des projets bonus impressionnants (max 3 extras)
+    # Uniquement des projets qui ont un power_score >= 70
+    extras_added = 0
+    max_extras = 3
+    candidats_bonus = sorted(
+        [c for c in candidats if c["id"] not in selectionnes_ids and c["power_score"] >= 70],
+        key=lambda c: c["power_score"],
+        reverse=True
+    )
+    for c in candidats_bonus:
+        if extras_added >= max_extras:
+            break
+        # Verifier que le projet apporte au moins de l'XP dans un tag RNCP
+        has_value = any(tag in gaps["tags"] for tag in c["tags_utiles"])
+        if has_value:
+            selectionnes.append(c)
+            selectionnes_ids.add(c["id"])
+            extras_added += 1
 
     return selectionnes, gaps, gaps_restants
 
@@ -885,6 +1109,12 @@ def api_plan():
     })
 
 
+@app.route("/api/best-projects")
+def api_best_projects():
+    """Retourne les projets 'most worth' par orientation metier."""
+    return jsonify(BEST_PROJECTS_BY_ORIENTATION)
+
+
 # =============================================================
 # LANCEMENT
 # =============================================================
@@ -892,9 +1122,9 @@ def api_plan():
 if __name__ == "__main__":
     print("")
     print("=" * 60)
-    print("🎮 42 RNCP PathFinder — App Web")
+    print("42 RNCP PathFinder -- App Web")
     print("=" * 60)
-    print("   → Ouvre http://localhost:5000 dans ton navigateur")
+    print("   -> Ouvre http://localhost:5000 dans ton navigateur")
     print("=" * 60)
     print("")
     app.run(debug=True, host="0.0.0.0", port=5000)

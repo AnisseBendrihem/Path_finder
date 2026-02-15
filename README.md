@@ -455,7 +455,7 @@ python3 app.py                    # Phase 3 : lance l'app web → http://localho
 
 ---
 
-### Work (12 projets)
+### Work (14 projets)
 
 > Projets de stage, alternance ou startup. **Au moins 2** requis pour tous les RNCP.
 > L'algorithme ne sélectionne pas les Work automatiquement — c'est l'utilisateur qui choisit son parcours pro parmi 4 options.
@@ -473,18 +473,14 @@ python3 app.py                    # Phase 3 : lance l'app web → http://localho
 
 | Projet | XP | Commentaire |
 |---|---|---|
-| FR Apprentissage RNCP 7 - 2 ans | 180 000 | Alternance 2 ans (RNCP 7) |
-| FR Alternance RNCP 7 - 2 ans | 180 000 | Alternance 2 ans (RNCP 7) |
-| FR Alternance RNCP 6 - 2 ans | 150 000 | Alternance 2 ans (RNCP 6) |
-| FR Apprentissage RNCP 7 - 1 an | 90 000 | Alternance 1 an (RNCP 7) |
-| FR Alternance RNCP 6 - 1 an | 90 000 | Alternance 1 an (RNCP 6) |
-| FR Alternance RNCP 7 - 1 an | 90 000 | Alternance 1 an (RNCP 7) |
+| Alternance / Apprentissage RNCP 7 - 2 ans | 180 000 | Contrat 2 ans (RNCP 7) — compte pour 2 Work |
+| Alternance / Apprentissage RNCP 6 - 2 ans | 150 000 | Contrat 2 ans (RNCP 6) — compte pour 2 Work |
+| Alternance / Apprentissage RNCP 7 - 1 an | 90 000 | Contrat 1 an (RNCP 7) |
+| Alternance / Apprentissage RNCP 6 - 1 an | 90 000 | Contrat 1 an (RNCP 6) |
 | Work Experience II | 63 000 | Stage 6 mois (2ème expérience) |
 | Startup Experience | 63 000 | Expérience startup (6 mois min) |
-| Work Experience I | 42 000 | Stage 6 mois (1ère expérience) |
 | Apprenticeship I | 42 000 | Apprentissage |
-| Apprentissage 2 ans - 2ème année | 0 | — |
-| Apprentissage 1 an | 0 | — |
+| Work Experience I | 42 000 | Stage 6 mois (1ère expérience) |
 
 ---
 

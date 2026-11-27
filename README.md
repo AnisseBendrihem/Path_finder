@@ -60,6 +60,37 @@ python3 app.py                    # Phase 3 : lance l'app web → http://localho
 
 ---
 
+## Golden path (sans API)
+
+Le site sert à tout étudiant 42 : tu entres ton level, tes events et tes projets déjà validés, et il calcule pour chaque titre RNCP la **golden path**, c'est-à-dire la liste de projets qui remplit toutes les conditions avec le moins d'effort possible. Il marche **sans clés API 42**.
+
+```bash
+make run          # http://localhost:5000
+make catalog      # reconstruit static/projects_catalog.json
+make golden       # (optionnel) calcule les chemins en ligne de commande pour data/profile.json
+```
+
+- **Ton point de départ** : level, events, tronc commun, projets déjà validés. Le profil reste dans le navigateur.
+- **Quel diplôme ?** : une carte par titre RNCP, avec le nombre de projets et la durée estimée pour ton profil.
+- **Ton chemin** : les projets solo d'abord (du plus simple au plus dur), puis les projets de groupe. Coche un projet validé : ton level monte et la progression avance. Tu peux changer une note, l'ordre, ajouter ou retirer un projet, puis recalculer le chemin le plus court.
+- **Conditions du diplôme** : ce que le chemin remplit, en clair.
+
+Le calcul est fait par `scripts/golden_path.py` (programme linéaire en nombres entiers), appelé par le site via `POST /api/golden`.
+
+Données, dans `scripts/` :
+
+| Fichier | Contenu | Source |
+|---|---|---|
+| `intra_projects.txt` | XP, statut d'inscription, solo/groupe, durée officielle | pages projet de l'intra |
+| `intra_marks.txt` | notes réellement obtenues (note max, taux de bonus et de réussite) | intra |
+| `prereqs.json` | prérequis de chaque projet | Holy Graph |
+| `gcc_rules.json` | projets comptant pour Group, Work, Suite et les options RNCP 7 | gcc.42.fr |
+| `effort.json` | effort estimé par projet, en semaines avec IA | estimation, à ajuster |
+
+`data/profile.json` (non versionné) contient ton level, tes events et tes projets validés.
+
+---
+
 ## Utilisation
 
 1. Ouvre **http://localhost:5000**

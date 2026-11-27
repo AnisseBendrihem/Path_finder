@@ -1,5 +1,8 @@
 # Données générées
 data/data.json
+data/profile.json
+data/golden_paths.json
+data/plan_*.json
 
 # Credentials
 .env

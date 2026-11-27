@@ -17,6 +17,12 @@ fetch: install
 patch: install
 	$(PYTHON) scripts/patch_tags.py
 
+catalog:
+	python3 scripts/build_catalog.py
+
+golden: install
+	$(PYTHON) scripts/golden_path.py
+
 run: install
 	$(PYTHON) app.py
 
@@ -29,4 +35,4 @@ fclean: clean
 
 re: clean all
 
-.PHONY: all install fetch patch run clean fclean re
+.PHONY: all install fetch patch catalog golden run clean fclean re

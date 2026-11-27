@@ -1,0 +1,18 @@
+{
+  "_note": "Estimation de l'effort reel en semaines, AVEC assistance IA, soutenances comprises. Jugement subjectif (Claude, 2026-11-27) : a corriger selon ton experience.",
+  "snow-crash": 1, "rainfall": 1.5, "override": 2.5, "boot2root": 1.5, "darkly": 1, "woody-woodpacker": 1.5, "famine": 2, "pestilence": 2.5, "war": 3, "death": 3,
+  "ft_shield": 2, "tinky-winkey": 2.5, "unleashthebox": 3, "ft_malcolm": 1, "ft_ssl_md5": 1, "ft_ssl_des": 1.5, "ft_ssl_rsa": 2,
+  "cloud-1": 1, "inception-of-things": 2, "bgp-at-doors-of-autonomous-systems-is-simple": 1.5, "ft_ping": 0.7, "ft_traceroute": 0.7, "ft_nmap": 2, "taskmaster": 1.5,
+  "inception-of-context": 3, "inception-of-wisdom": 3, "ft_lgtm": 2.5,
+  "matt-daemon": 1, "malloc": 1.5, "nm": 1.5, "strace": 1.5, "lem-ipc": 1.5, "ft_script": 0.7, "ft_select": 1, "ft_linux": 1.5, "little-penguin-1": 2,
+  "drivers-and-interrupts": 2.5, "process-and-memory": 2.5, "filesystem": 3, "userspace_digressions": 3, "libasm": 0.5, "zappy": 4,
+  "kfs-1": 3, "kfs-2": 3, "kfs-3": 4, "kfs-4": 3.5, "kfs-5": 4, "kfs-6": 4, "kfs-7": 5, "kfs-8": 3, "kfs-9": 3, "kfs-x": 3, "retroemu": 6,
+  "ft_ls": 0.7, "abstract-vm": 1, "scop": 1.5, "humangl": 1.5, "computorv1": 0.7, "computorv2": 1.5, "n-puzzle": 1, "rubik": 1.5, "lem_in": 1.5,
+  "expert-system": 1.5, "krpsim": 1.5, "gomoku": 3, "corewar": 3.5, "music-room": 4, "red-tetris": 2.5, "matcha": 2, "hypertube": 3, "camagru": 1,
+  "bomberman": 5, "ft_newton": 3, "particle-system": 2.5, "ft_vox": 3, "shaderpixel": 3, "42run": 2, "in-the-shadows": 2, "xv": 5, "doom-nukem": 5, "rt": 5, "42sh": 5,
+  "mod1": 2, "nibbler": 1.5, "ft_turing": 1.5, "ft_ality": 1.5, "h42n42": 2, "dslr": 1.5, "ft_linear_regression": 0.7, "multilayer-perceptron": 1.5,
+  "total-perspective-vortex": 1.5, "learn2slither": 1.5, "leaffliction": 2.5, "matrix": 1.5, "ready-set-boole": 1, "ft_kalman": 2.5,
+  "tokenizer": 1, "tokenizeart": 1, "tokenzwap": 1.5, "abstract_data": 3, "libftpp": 1.5, "ft_lex": 3, "ft_yacc": 4, "b": 2, "cc1": 6, "supercharge": 3,
+  "ftl_quantum": 1.5, "swingy": 1.5, "avaj-launcher": 0.7, "fix-me": 3, "swifty-companion": 1, "swifty-proteins": 3, "ft_hangouts": 1.5, "peace_break": 3,
+  "guimp": 3, "freddie-mercury": 3, "very_real_engine": 8, "ft_minecraft": 6, "dr-quine": 0.3, "agent-smith": 2, "rag-against-the-machine": 1.5, "call-me-maybe": 1
+}

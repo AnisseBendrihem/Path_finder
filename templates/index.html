@@ -3,122 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>42 RNCP PathFinder</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <title>PathFinder — Golden path RNCP 42</title>
+    <script src="/static/js/theme.js"></script>
+    <link rel="stylesheet" href="/static/css/app.css">
 </head>
 <body>
 
-<div class="header">
-    <h1>&gt; <span>42 RNCP</span> PathFinder_</h1>
-    <div class="student-info" id="student-info">
-        <span id="student-login">Chargement...</span>
-        <span class="level-badge" id="student-level">—</span>
-        <span id="student-projects">— projets</span>
-    </div>
+<div class="shell">
+
+    <!-- Le rail : ou aller -->
+    <aside class="rail">
+        <div class="rail-top">
+            <a class="logo" href="#chemin"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word">PathFinder</span></a>
+        </div>
+
+        <nav class="nav" id="nav" aria-label="Sections">
+            <a href="#chemin" class="s-chemin"><i aria-hidden="true"></i>Mon chemin<span class="count" id="nav-left" hidden></span></a>
+            <a href="#diplomes" class="s-diplomes"><i aria-hidden="true"></i>Diplômes</a>
+            <a href="#conditions" class="s-conditions"><i aria-hidden="true"></i>Conditions<span class="tally" id="nav-conds"></span></a>
+            <a href="#profil" class="s-profil"><i aria-hidden="true"></i>Mon profil</a>
+        </nav>
+
+        <div class="rail-foot">
+            <div class="rail-level">
+                <span class="label">Ton level</span>
+                <b class="num" id="rail-level">—</b>
+                <div class="mini-bar"><i id="rail-bar"></i></div>
+                <small id="rail-goal"></small>
+            </div>
+            <div class="palette">
+                <button type="button" class="palette-toggle" id="palette-toggle" aria-expanded="false" aria-controls="palette-list">
+                    <span>Palette</span>
+                    <span class="palette-current"><i aria-hidden="true"></i><b id="palette-name">Menthe</b>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7.5l3-3 3 3"/></svg></span>
+                </button>
+                <div class="palette-list" id="palette-list" role="radiogroup" aria-label="Palettes de couleur" hidden></div>
+            </div>
+            <div class="theme-row"><span id="theme-label">Thème sombre</span>
+                <button type="button" class="ferro" id="theme" role="switch" aria-checked="false" aria-labelledby="theme-label">
+                    <svg class="ferro-drop calm" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.4"/><ellipse class="shine" cx="8.6" cy="8" rx="2.6" ry="1.7"/></svg>
+                    <svg class="ferro-drop spiked" viewBox="0 0 22 22" aria-hidden="true"><path d="M11.00,0.80L12.86,4.67L16.51,2.42L15.99,6.68L20.28,6.76L17.53,10.06L21.10,12.45L17.00,13.74L18.71,17.68L14.57,16.55L13.87,20.79L11.00,17.60L8.13,20.79L7.43,16.55L3.29,17.68L5.00,13.74L0.90,12.45L4.47,10.06L1.72,6.76L6.01,6.68L5.49,2.42L9.14,4.67Z"/><circle cx="11" cy="11" r="6.6"/><ellipse class="shine" cx="8.8" cy="8.4" rx="2.3" ry="1.5"/></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="content" id="content" data-view="chemin">
+
+        <!-- Mon chemin -->
+        <section class="page" data-view="chemin">
+            <header class="page-head">
+                <div class="page-title">
+                    <p class="eyebrow" id="kicker">Golden path</p>
+                    <h1 id="hero-title">&nbsp;</h1>
+                    <p class="lead" id="lead"></p>
+                </div>
+                <div class="page-actions">
+                    <a class="btn ghost small" href="#diplomes">Changer de diplôme</a>
+                    <button class="btn primary small" id="reset" hidden>Recalculer le chemin</button>
+                </div>
+            </header>
+
+            <div class="figures" id="tiles"></div>
+
+            <div class="levelbar">
+                <div class="bar">
+                    <div class="bar-plan" id="bar-plan"></div>
+                    <div class="bar-fill" id="bar-fill"></div>
+                    <div class="bar-goal" id="bar-goal"><span id="bar-goal-label"></span></div>
+                </div>
+                <div class="scale"><span><i></i>level acquis</span><span><i class="plan"></i>level prévu avec ce chemin</span></div>
+            </div>
+
+            <div class="section">
+                <div class="section-head">
+                    <p class="eyebrow">Étapes, dans l'ordre conseillé</p>
+                    <span class="progress" id="progress" hidden><b id="progress-count"></b><span id="progress-next"></span></span>
+                </div>
+                <div class="progress-bar"><i id="progress-fill"></i></div>
+                <p class="hint">Coche la case d'un projet quand tu l'as validé : ton level monte et la suite se met à jour.</p>
+
+                <ol class="rows" id="steps"></ol>
+                <p class="empty-line" id="empty" hidden></p>
+
+                <div class="search add">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+                    <input type="text" id="search" placeholder="Ajouter un autre projet au chemin…" autocomplete="off" aria-label="Ajouter un projet au chemin">
+                    <div class="suggest" id="suggest" hidden></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diplomes -->
+        <section class="page" data-view="diplomes" hidden>
+            <header class="page-head">
+                <div class="page-title">
+                    <p class="eyebrow">Diplômes</p>
+                    <h1>Quel titre viser ?</h1>
+                    <p class="lead">Chaque titre RNCP a son chemin le plus court, calculé pour ton profil. Choisis-en un pour voir ses étapes.</p>
+                </div>
+            </header>
+            <div class="rows" id="tabs"></div>
+        </section>
+
+        <!-- Conditions -->
+        <section class="page" data-view="conditions" hidden>
+            <header class="page-head">
+                <div class="page-title">
+                    <p class="eyebrow">Conditions</p>
+                    <h1 id="conds-title">Ce qu'il faut pour le diplôme</h1>
+                    <p class="lead" id="conds-hint"></p>
+                </div>
+            </header>
+            <ul class="plain" id="conds"></ul>
+        </section>
+
+        <!-- Mon profil -->
+        <section class="page" data-view="profil" hidden>
+            <header class="page-head">
+                <div class="page-title">
+                    <p class="eyebrow">Mon profil</p>
+                    <h1>Ton point de départ</h1>
+                    <p class="lead" id="start-line"></p>
+                </div>
+                <div class="page-actions"><a class="btn primary small" href="#chemin">Voir mon chemin</a></div>
+            </header>
+
+            <div class="section">
+                <p class="eyebrow">Où tu en es</p>
+                <div class="form">
+                    <div class="field"><label for="f-level">Level actuel</label><input class="input" type="number" id="f-level" min="0" max="30" step="0.01" placeholder="ex : 9.42"></div>
+                    <div class="field"><label for="f-events">Events validés</label><input class="input" type="number" id="f-events" min="0" max="99" step="1" placeholder="0"></div>
+                    <div class="field"><label for="f-work">Note attendue en stage</label><input class="input" type="number" id="f-work" min="0" max="125" step="1" placeholder="100"></div>
+                </div>
+                <label class="option"><input type="checkbox" id="f-core"><span>J'ai terminé le tronc commun<small>ft_transcendence est validé</small></span></label>
+                <label class="option"><input type="checkbox" id="f-bonus"><span>Compter le bonus de coalition<small>+4,2 % d'XP sur chaque projet</small></span></label>
+            </div>
+
+            <div class="section">
+                <p class="eyebrow">Projets déjà validés</p>
+                <p class="hint">Ils sont déjà dans ton level : les indiquer évite de te les reproposer et les compte pour le diplôme.</p>
+                <div class="done-chips" id="done-chips"></div>
+                <div class="search add">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+                    <input type="text" id="search-done" placeholder="Ajouter un projet déjà validé…" autocomplete="off" aria-label="Ajouter un projet déjà validé">
+                    <div class="suggest" id="suggest-done" hidden></div>
+                </div>
+            </div>
+        </section>
+
+        <p class="foot" id="foot"></p>
+    </main>
 </div>
 
-<div class="main">
-
-    <!-- DASHBOARD -->
-    <h2 class="section-title">[::] Progression RNCP</h2>
-    <div class="dashboard-grid" id="dashboard-grid">
-        <div class="loading"><div class="spinner"></div><br>Chargement des données...</div>
-    </div>
-
-    <!-- MODE SELECTOR -->
-    <h2 class="section-title">[>>] Choisis ton mode</h2>
-    <div class="mode-grid">
-        <div class="mode-card" data-mode="fast" onclick="selectMode('fast')">
-            <div class="mode-icon">&lt;/&gt;</div>
-            <h3>Fast Run</h3>
-            <p>Le chemin le plus court vers le diplôme. Minimum de projets, maximum d'efficacité.</p>
-        </div>
-        <div class="mode-card" data-mode="opti" onclick="selectMode('opti')">
-            <div class="mode-icon">[*]</div>
-            <h3>Opti Run</h3>
-            <p>Le diplôme + un profil métier concret. Projets valorisés sur le marché du travail.</p>
-        </div>
-        <div class="mode-card" data-mode="iht" onclick="selectMode('iht')">
-            <div class="mode-icon">{+}</div>
-            <h3>I Have Time</h3>
-            <p>Le profil le plus puissant. Projets impressionnants et formateurs.</p>
-        </div>
-    </div>
-
-    <!-- ORIENTATION (visible uniquement en mode opti) -->
-    <div class="orientation-section" id="orientation-section">
-        <h2 class="section-title">[=>] Ton orientation metier</h2>
-        <div class="orientation-grid">
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="DevOps / Cloud">&gt; DevOps / Cloud</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Cybersécurité">&gt; Cybersecurite</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Intelligence Artificielle / Data Science">&gt; IA / Data Science</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Développement Web">&gt; Developpement Web</button>
-            <button class="orientation-btn" onclick="selectOrientation(this)" data-value="Systèmes / Embarqué / Kernel">&gt; Systemes / Kernel</button>
-        </div>
-    </div>
-
-    <!-- WORK SELECTOR -->
-    <div class="work-section" id="work-section">
-        <h2 class="section-title">[=>] Ton experience professionnelle</h2>
-        <p class="work-subtitle">L'algo gère les projets techniques — toi tu choisis ton parcours pro. <strong>2 Work Experience</strong> sont requises pour le RNCP.</p>
-        <div class="work-grid" id="work-grid">
-            <div class="loading"><div class="spinner"></div><br>Chargement...</div>
-        </div>
-    </div>
-
-    <!-- GENERATE BUTTON -->
-    <button class="generate-btn" id="generate-btn" onclick="generatePlan()" disabled>
-        [RUN] Generer mon plan de route
-    </button>
-
-    <!-- RESULTS -->
-    <div class="results" id="results">
-        <h2 class="section-title" id="results-title">[OK] Plan de route</h2>
-
-        <div class="results-header" id="results-header"></div>
-
-        <!-- WORK PROJECTS TABLE -->
-        <div class="work-results" id="work-results">
-            <h3 class="sub-title">&gt; Parcours professionnel choisi</h3>
-            <table class="projects-table work-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Expérience</th>
-                        <th>XP</th>
-                        <th>Durée</th>
-                    </tr>
-                </thead>
-                <tbody id="work-body"></tbody>
-            </table>
-        </div>
-
-        <!-- TECHNICAL PROJECTS TABLE -->
-        <h3 class="sub-title">&gt; Projets techniques a valider</h3>
-        <table class="projects-table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Projet</th>
-                    <th>XP</th>
-                    <th>Durée</th>
-                    <th>Tags RNCP</th>
-                    <th>Difficulté</th>
-                    <th>Techno / Valeur CV</th>
-                </tr>
-            </thead>
-            <tbody id="projects-body"></tbody>
-        </table>
-
-        <!-- SIMULATION -->
-        <div class="simulation" id="simulation">
-            <h3>[ ~ ] Simulation -- Etat apres le plan</h3>
-            <div class="sim-grid" id="sim-grid"></div>
-        </div>
-    </div>
-
-</div>
-
-<script src="/static/js/main.js"></script>
+<script src="/static/js/app.js"></script>
 </body>
 </html>

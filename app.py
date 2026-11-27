@@ -32,7 +32,11 @@ def charger_donnees():
             return json.load(f)
     except FileNotFoundError:
         print("data/data.json introuvable ! Lance d'abord scripts/fetch_data.py puis scripts/patch_tags.py")
-        sys.exit(1)
+        return None
+
+
+def _no_data():
+    return jsonify({"error": "data.json introuvable (API 42 non synchronisee)"}), 503
 
 
 # =============================================================
@@ -864,6 +868,43 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/api/profile")
+def api_profile():
+    """Profil reel releve sur l'intra (data/profile.json), pour le simulateur."""
+    try:
+        with open(os.path.join(BASE_DIR, "data", "profile.json"), encoding="utf-8") as f:
+            return jsonify(json.load(f))
+    except FileNotFoundError:
+        return jsonify({"error": "pas de profil"}), 404
+
+
+_GOLDEN_CACHE = {}
+
+
+@app.route("/api/golden", methods=["POST"])
+def api_golden():
+    """Golden path de chaque titre RNCP pour le profil envoye par le navigateur."""
+    sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+    from golden_path import compute_paths
+
+    body = request.get_json(silent=True) or {}
+    profile = {
+        "level": body.get("level", 0),
+        "validated": [str(n)[:120] for n in (body.get("validated") or [])][:400],
+        "work_mark": body.get("work_mark", 100),
+        "prefer": [str(n)[:120] for n in (body.get("prefer") or [])][:400],
+    }
+    key = json.dumps(profile, sort_keys=True)
+    if key not in _GOLDEN_CACHE:
+        if len(_GOLDEN_CACHE) > 200:
+            _GOLDEN_CACHE.clear()
+        try:
+            _GOLDEN_CACHE[key] = compute_paths(profile)
+        except (ValueError, TypeError) as e:
+            return jsonify({"error": str(e)}), 400
+    return jsonify(_GOLDEN_CACHE[key])
+
+
 @app.route("/api/work-options")
 def api_work_options():
     """Retourne les options Work disponibles."""
@@ -874,6 +915,8 @@ def api_work_options():
 def api_dashboard():
     """Retourne l'état actuel de l'étudiant pour le dashboard."""
     data = charger_donnees()
+    if data is None:
+        return _no_data()
     etudiant = data.get("etudiant", {})
     xp_par_tag = data.get("xp_par_tag", {})
     count_par_tag = data.get("count_par_tag", {})
@@ -970,6 +1013,8 @@ def api_dashboard():
 def api_plan():
     """Calcule le plan de route selon le RNCP et le mode choisis."""
     data = charger_donnees()
+    if data is None:
+        return _no_data()
     body = request.json or {}
     rncp_name = body.get("rncp", "RNCP 7 - Option 1")
     mode = body.get("mode", "fast")

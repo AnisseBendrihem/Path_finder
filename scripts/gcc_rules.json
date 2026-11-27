@@ -1,0 +1,16 @@
+{
+  "source": "https://gcc.42.fr (Grand Cursus Checker), releve le 2026-11-27",
+  "work": ["Work Experience I", "Work Experience II", "Startup Experience", "Apprenticeship I",
+    "FR - Alternance - RNCP7 - 2 ans", "FR - Alternance - RNCP7 - 1 an", "FR - Alternance - RNCP6 - 2 ans", "FR - Alternance - RNCP6 - 1 an",
+    "FR Apprentissage RNCP 7 - 1 an", "FR Apprentissage RNCP 7 - 2 ans",
+    "Apprentissage 2 ans - 2ème année", "Apprentissage 1 an"],
+  "suite": ["rt", "42sh", "doom-nukem", "humangl", "override", "pestilence", "Bgp At Doors of Autonomous Systems is Simple", "Inception-of-Things", "kfs-2", "total-perspective-vortex"],
+  "group": ["kfs-7", "Electronics-Old", "matt-daemon", "ft_kalman", "gomoku", "lem_in", "shaderpixel", "Filesystem", "Bgp At Doors of Autonomous Systems is Simple", "matcha", "hypertube", "guimp", "kfs-1", "n-puzzle", "kfs-x", "ft_minecraft", "nibbler", "snow-crash", "Leaffliction", "rt", "ft_vox", "kfs-8", "mod1", "war", "kfs-6", "swifty-proteins", "death", "AdministrativeDirectory", "gbmu", "boot2root", "ft_shield", "expert-system", "bomberman", "ft_newton", "Open Project", "ft_nmap", "ft_turing", "Old-IRC", "42sh", "taskmaster", "tinky-winkey", "Cow-Neck-TID", "kfs-4", "Vic-2-l", "override", "VeryRealEngine", "userspace_digressions", "corewar", "humangl", "kfs-9", "kfs-2", "ft_ality", "red-tetris", "dslr", "pestilence", "Inception-of-Things", "AutomaticDirectory", "darkly", "rainfall", "krpsim", "kfs-3", "xv", "woody-woodpacker", "kfs-5", "doom-nukem", "freddie-mercury", "music-room", "famine", "roger-skyline-2", "zappy", "rubik", "cloud-1"],
+  "options": {
+    "System administration": ["Bgp At Doors of Autonomous Systems is Simple", "taskmaster", "Inception-of-Things", "AdministrativeDirectory", "ft_traceroute", "Inception of context", "ft_ping", "Inception of wisdom", "ft_lgtm", "ActiveDiscovery", "AccessibleDirectory", "cloud-1", "AutomaticDirectory", "ft_nmap"],
+    "Unix/Kernel": ["kfs-2", "nm", "filesystem", "kfs-9", "malloc", "kfs-4", "userspace_digressions", "kfs-8", "matt-daemon", "taskmaster", "kfs-5", "gbmu", "kfs-1", "strace", "kfs-x", "RetroEmu", "zappy", "lem-ipc", "libasm", "kfs-6", "ft_select", "kfs-7", "ft_linux", "kfs-3", "little-penguin-1", "drivers-and-interrupts", "ft_script", "process-and-memory"],
+    "Security": ["famine", "ActiveConnect", "ft_shield", "ActiveTechTales", "pestilence", "rainfall", "woody-woodpacker", "boot2root", "UnleashTheBox", "Cybersecurity - Vaccine - Web", "darkly", "tinky-winkey", "ft_ssl_md5", "snow-crash", "ft_malcolm", "MicroForensX", "override"],
+    "Web - Database": ["darkly", "Symfony - 3 - Final", "hypertube", "music-room", "red-tetris", "Django - 3 - Final", "Tokenizer", "RoR - 3 - Final", "matcha", "camagru", "TokenizeArt", "h42n42"],
+    "Artificial Intelligence": ["multilayer-perceptron", "krpsim", "Vic-2-l", "dslr", "gomoku", "expert-system", "Learn2Slither", "Leaffliction", "Cow-Neck-TID", "matrix", "Python - 4 - Dod", "ft_linear_regression", "total-perspective-vortex", "ready set boole", "Data Science - 4"]
+  }
+}

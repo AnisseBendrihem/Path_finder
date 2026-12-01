@@ -1,6 +1,6 @@
 VENV		= .venv
 PYTHON		= $(VENV)/bin/python3
-PIP			= $(VENV)/bin/pip
+PIP			= $(PYTHON) -m pip
 PORT		= 5000
 
 all: install run
@@ -20,6 +20,9 @@ patch: install
 catalog:
 	python3 scripts/build_catalog.py
 
+check: install
+	$(PYTHON) scripts/check_paths.py
+
 golden: install
 	$(PYTHON) scripts/golden_path.py
 
@@ -35,4 +38,4 @@ fclean: clean
 
 re: clean all
 
-.PHONY: all install fetch patch catalog golden run clean fclean re
+.PHONY: all install fetch patch catalog check golden run clean fclean re

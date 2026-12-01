@@ -1,0 +1,14 @@
+{
+  "name": "PathFinder 42",
+  "short_name": "PathFinder",
+  "description": "Ton parcours de projets 42 jusqu'au titre RNCP, par domaine.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eceef1",
+  "theme_color": "#0f1114",
+  "icons": [
+    {"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

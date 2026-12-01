@@ -3,159 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PathFinder — Golden path RNCP 42</title>
+    <title>PathFinder — ton parcours 42 jusqu'au RNCP</title>
+    <meta name="description" content="Choisis ton titre RNCP ou ton domaine (cybersécurité, cloud, IA, web…) et obtiens les projets 42 à faire pour y arriver.">
+    <meta name="theme-color" content="#0f1114">
+    <link rel="manifest" href="/static/manifest.webmanifest">
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
     <script src="/static/js/theme.js"></script>
     <link rel="stylesheet" href="/static/css/app.css">
 </head>
 <body>
 
-<div class="shell">
-
-    <!-- Le rail : ou aller -->
-    <aside class="rail">
-        <div class="rail-top">
-            <a class="logo" href="#chemin"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word">PathFinder</span></a>
-        </div>
-
+<header class="top">
+    <div class="bar">
+        <a class="logo" href="#chemin" aria-label="PathFinder, accueil">
+            <svg class="logo-42" viewBox="0 0 137.52 96.5" aria-hidden="true"><polygon points="76,0 50.67,0 0,50.66 0,71.17 50.67,71.17 50.67,96.5 76,96.5 76,50.66 25.33,50.66"/><polygon points="86.85,25.33 112.19,0 86.85,0"/><polygon points="137.52,25.33 137.52,0 112.19,0 112.19,25.33 86.85,50.66 86.85,76 112.19,76 112.19,50.66"/><polygon points="137.52,50.66 112.19,76 137.52,76"/></svg>
+            <span class="logo-word">PathFinder</span>
+        </a>
         <nav class="nav" id="nav" aria-label="Sections">
-            <a href="#chemin" class="s-chemin"><i aria-hidden="true"></i>Mon chemin<span class="count" id="nav-left" hidden></span></a>
-            <a href="#diplomes" class="s-diplomes"><i aria-hidden="true"></i>Diplômes</a>
-            <a href="#conditions" class="s-conditions"><i aria-hidden="true"></i>Conditions<span class="tally" id="nav-conds"></span></a>
-            <a href="#profil" class="s-profil"><i aria-hidden="true"></i>Mon profil</a>
+            <a href="#chemin">Mon chemin<span class="count" id="nav-left" hidden></span></a>
+            <a href="#parcours">Parcours</a>
+            <a href="#conditions">Conditions<span class="tally" id="nav-conds"></span></a>
+            <a href="#profil">Profil</a>
         </nav>
+    </div>
 
-        <div class="rail-foot">
-            <div class="rail-level">
-                <span class="label">Ton level</span>
-                <b class="num" id="rail-level">—</b>
-                <div class="mini-bar"><i id="rail-bar"></i></div>
-                <small id="rail-goal"></small>
+    <div class="bar tools-bar">
+        <a class="login-chip" id="login-chip" href="/auth/login" hidden>Connexion 42</a>
+        <a class="level-chip" href="#profil" title="Modifier mon profil">
+            <span>Level</span><b class="num" id="rail-level">—</b><small id="rail-goal"></small>
+            <span class="mini-bar" aria-hidden="true"><i id="rail-bar"></i></span>
+        </a>
+        <div class="palette">
+            <button type="button" class="palette-toggle" id="palette-toggle" aria-expanded="false" aria-controls="palette-list" aria-label="Changer de couleurs">
+                <i aria-hidden="true"></i><b id="palette-name">42</b>
+            </button>
+            <div class="palette-list" id="palette-list" role="radiogroup" aria-label="Palettes de couleur" hidden></div>
+        </div>
+        <button type="button" class="theme-switch" id="theme" role="switch" aria-checked="false" aria-label="Thème sombre">
+            <span class="ts-track" aria-hidden="true"><i></i></span>
+            <canvas id="theme-canvas" aria-hidden="true"></canvas>
+        </button>
+    </div>
+</header>
+
+<main class="content" id="content" data-view="chemin">
+
+    <!-- Mon chemin -->
+    <section class="page" data-view="chemin">
+        <header class="page-head">
+            <div class="page-title">
+                <p class="eyebrow" id="kicker">Chemin le plus rapide</p>
+                <h1 id="hero-title">&nbsp;</h1>
+                <p class="lead" id="lead"></p>
             </div>
-            <div class="palette">
-                <button type="button" class="palette-toggle" id="palette-toggle" aria-expanded="false" aria-controls="palette-list">
-                    <span>Palette</span>
-                    <span class="palette-current"><i aria-hidden="true"></i><b id="palette-name">Menthe</b>
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7.5l3-3 3 3"/></svg></span>
-                </button>
-                <div class="palette-list" id="palette-list" role="radiogroup" aria-label="Palettes de couleur" hidden></div>
+            <div class="page-actions">
+                <div class="seg" id="mode-switch" role="group" aria-label="Type de chemin" hidden></div>
+                <a class="btn ghost small" href="#parcours">Changer de parcours</a>
+                <button class="btn primary small" id="reset" hidden>Recalculer le chemin</button>
             </div>
-            <div class="theme-row"><span id="theme-label">Thème sombre</span>
-                <button type="button" class="ferro" id="theme" role="switch" aria-checked="false" aria-labelledby="theme-label">
-                    <svg class="ferro-drop calm" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.4"/><ellipse class="shine" cx="8.6" cy="8" rx="2.6" ry="1.7"/></svg>
-                    <svg class="ferro-drop spiked" viewBox="0 0 22 22" aria-hidden="true"><path d="M11.00,0.80L12.86,4.67L16.51,2.42L15.99,6.68L20.28,6.76L17.53,10.06L21.10,12.45L17.00,13.74L18.71,17.68L14.57,16.55L13.87,20.79L11.00,17.60L8.13,20.79L7.43,16.55L3.29,17.68L5.00,13.74L0.90,12.45L4.47,10.06L1.72,6.76L6.01,6.68L5.49,2.42L9.14,4.67Z"/><circle cx="11" cy="11" r="6.6"/><ellipse class="shine" cx="8.8" cy="8.4" rx="2.3" ry="1.5"/></svg>
-                </button>
+        </header>
+
+        <div class="section">
+        <div class="figures" id="tiles"></div>
+
+        <div class="levelbar">
+            <div class="bar-track">
+                <div class="bar-plan" id="bar-plan"></div>
+                <div class="bar-fill" id="bar-fill"></div>
+                <div class="bar-goal" id="bar-goal"><span id="bar-goal-label"></span></div>
+            </div>
+            <div class="scale"><span><i></i>level acquis</span><span><i class="plan"></i>level prévu avec ce chemin</span></div>
+        </div>
+        </div>
+
+        <div class="section">
+            <div class="section-head">
+                <h2>Les étapes, dans l'ordre conseillé</h2>
+                <span class="progress" id="progress" hidden><b id="progress-count"></b><span id="progress-next"></span></span>
+            </div>
+            <div class="progress-bar"><i id="progress-fill"></i></div>
+            <p class="hint">Coche un projet quand tu l'as validé : ton level monte et la suite se met à jour. Clique sur son nom pour voir à quoi il sert.</p>
+
+            <ol class="rows" id="steps"></ol>
+            <p class="empty-line" id="empty" hidden></p>
+
+            <div class="search add">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+                <input type="text" id="search" placeholder="Ajouter un autre projet au chemin…" autocomplete="off" aria-label="Ajouter un projet au chemin">
+                <div class="suggest" id="suggest" hidden></div>
             </div>
         </div>
-    </aside>
+    </section>
 
-    <main class="content" id="content" data-view="chemin">
-
-        <!-- Mon chemin -->
-        <section class="page" data-view="chemin">
-            <header class="page-head">
-                <div class="page-title">
-                    <p class="eyebrow" id="kicker">Golden path</p>
-                    <h1 id="hero-title">&nbsp;</h1>
-                    <p class="lead" id="lead"></p>
-                </div>
-                <div class="page-actions">
-                    <a class="btn ghost small" href="#diplomes">Changer de diplôme</a>
-                    <button class="btn primary small" id="reset" hidden>Recalculer le chemin</button>
-                </div>
-            </header>
-
-            <div class="figures" id="tiles"></div>
-
-            <div class="levelbar">
-                <div class="bar">
-                    <div class="bar-plan" id="bar-plan"></div>
-                    <div class="bar-fill" id="bar-fill"></div>
-                    <div class="bar-goal" id="bar-goal"><span id="bar-goal-label"></span></div>
-                </div>
-                <div class="scale"><span><i></i>level acquis</span><span><i class="plan"></i>level prévu avec ce chemin</span></div>
+    <!-- Parcours : on choisit soit un titre, soit un domaine -->
+    <section class="page" data-view="parcours" hidden>
+        <header class="page-head">
+            <div class="page-title">
+                <p class="eyebrow">Parcours</p>
+                <h1>Choisis où tu vas.<span class="soft">Le chemin se calcule pour toi.</span></h1>
+                <p class="lead" id="choice-lead"></p>
             </div>
+        </header>
 
+        <!-- le choix en cours, toujours visible -->
+        <div class="current" id="current"></div>
+
+        <div class="tabs" id="choice-tabs" role="tablist">
+            <button role="tab" data-tab="titre"><b>Je vise un titre</b><small>Le chemin le plus rapide vers un des 4 titres RNCP</small></button>
+            <button role="tab" data-tab="domaine"><b>Je pars d'un domaine</b><small>Cybersécurité, cloud, IA, web… et le titre qui va avec</small></button>
+        </div>
+
+        <div class="stack" id="by-title">
             <div class="section">
                 <div class="section-head">
-                    <p class="eyebrow">Étapes, dans l'ordre conseillé</p>
-                    <span class="progress" id="progress" hidden><b id="progress-count"></b><span id="progress-next"></span></span>
+                    <h2>Les quatre titres RNCP</h2>
+                    <span class="progress" id="titles-note"></span>
                 </div>
-                <div class="progress-bar"><i id="progress-fill"></i></div>
-                <p class="hint">Coche la case d'un projet quand tu l'as validé : ton level monte et la suite se met à jour.</p>
-
-                <ol class="rows" id="steps"></ol>
-                <p class="empty-line" id="empty" hidden></p>
-
-                <div class="search add">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
-                    <input type="text" id="search" placeholder="Ajouter un autre projet au chemin…" autocomplete="off" aria-label="Ajouter un projet au chemin">
-                    <div class="suggest" id="suggest" hidden></div>
-                </div>
+                <div class="opts four" id="titles"></div>
             </div>
-        </section>
+        </div>
 
-        <!-- Diplomes -->
-        <section class="page" data-view="diplomes" hidden>
-            <header class="page-head">
-                <div class="page-title">
-                    <p class="eyebrow">Diplômes</p>
-                    <h1>Quel titre viser ?</h1>
-                    <p class="lead">Chaque titre RNCP a son chemin le plus court, calculé pour ton profil. Choisis-en un pour voir ses étapes.</p>
-                </div>
-            </header>
-            <div class="rows" id="tabs"></div>
-        </section>
-
-        <!-- Conditions -->
-        <section class="page" data-view="conditions" hidden>
-            <header class="page-head">
-                <div class="page-title">
-                    <p class="eyebrow">Conditions</p>
-                    <h1 id="conds-title">Ce qu'il faut pour le diplôme</h1>
-                    <p class="lead" id="conds-hint"></p>
-                </div>
-            </header>
-            <ul class="plain" id="conds"></ul>
-        </section>
-
-        <!-- Mon profil -->
-        <section class="page" data-view="profil" hidden>
-            <header class="page-head">
-                <div class="page-title">
-                    <p class="eyebrow">Mon profil</p>
-                    <h1>Ton point de départ</h1>
-                    <p class="lead" id="start-line"></p>
-                </div>
-                <div class="page-actions"><a class="btn primary small" href="#chemin">Voir mon chemin</a></div>
-            </header>
-
+        <div class="stack" id="by-domain" hidden>
             <div class="section">
-                <p class="eyebrow">Où tu en es</p>
-                <div class="form">
-                    <div class="field"><label for="f-level">Level actuel</label><input class="input" type="number" id="f-level" min="0" max="30" step="0.01" placeholder="ex : 9.42"></div>
-                    <div class="field"><label for="f-events">Events validés</label><input class="input" type="number" id="f-events" min="0" max="99" step="1" placeholder="0"></div>
-                    <div class="field"><label for="f-work">Note attendue en stage</label><input class="input" type="number" id="f-work" min="0" max="125" step="1" placeholder="100"></div>
+                <div class="section-head">
+                    <h2><span class="step-no">1</span>Ton domaine</h2>
+                    <button class="link" id="no-career" data-career="" hidden>Retirer le domaine</button>
                 </div>
-                <label class="option"><input type="checkbox" id="f-core"><span>J'ai terminé le tronc commun<small>ft_transcendence est validé</small></span></label>
-                <label class="option"><input type="checkbox" id="f-bonus"><span>Compter le bonus de coalition<small>+4,2 % d'XP sur chaque projet</small></span></label>
+                <div class="opts four" id="domains"></div>
             </div>
 
-            <div class="section">
-                <p class="eyebrow">Projets déjà validés</p>
-                <p class="hint">Ils sont déjà dans ton level : les indiquer évite de te les reproposer et les compte pour le diplôme.</p>
-                <div class="done-chips" id="done-chips"></div>
-                <div class="search add">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
-                    <input type="text" id="search-done" placeholder="Ajouter un projet déjà validé…" autocomplete="off" aria-label="Ajouter un projet déjà validé">
-                    <div class="suggest" id="suggest-done" hidden></div>
+            <div class="section" id="goals-section" hidden>
+                <div class="section-head"><h2 id="goals-title"></h2></div>
+                <div class="opts two" id="goals"></div>
+            </div>
+
+            <div class="section" id="routes-section" hidden>
+                <div class="section-head"><h2 id="routes-title"></h2></div>
+                <div class="opts two" id="routes"></div>
+                <div class="go">
+                    <span id="routes-sum"></span>
+                    <a class="btn primary" href="#chemin">Voir ma roadmap</a>
                 </div>
             </div>
-        </section>
 
-        <p class="foot" id="foot"></p>
-    </main>
-</div>
+            <details class="section" id="picks-section" hidden>
+                <summary><h2 id="picks-title"></h2><span class="link">Afficher</span></summary>
+                <p class="hint">Du plus important au plus accessoire. Tu peux en ajouter un à ton chemin même s'il n'y est pas.</p>
+                <div class="rows" id="picks"></div>
+            </details>
+        </div>
+    </section>
 
+    <!-- Conditions -->
+    <section class="page" data-view="conditions" hidden>
+        <header class="page-head">
+            <div class="page-title">
+                <p class="eyebrow">Conditions</p>
+                <h1 id="conds-title">Ce qu'il faut pour le diplôme</h1>
+                <p class="lead" id="conds-hint"></p>
+            </div>
+        </header>
+        <ul class="plain" id="conds"></ul>
+    </section>
+
+    <!-- Profil -->
+    <section class="page" data-view="profil" hidden>
+        <header class="page-head">
+            <div class="page-title">
+                <p class="eyebrow">Profil</p>
+                <h1>Ton point de départ.</h1>
+                <p class="lead" id="start-line"></p>
+            </div>
+            <div class="page-actions"><a class="btn primary" href="#chemin">Voir mon chemin</a></div>
+        </header>
+
+        <div class="section">
+            <div class="section-head"><h2>Connexion avec l'intra</h2></div>
+            <p class="hint" id="auth-text"></p>
+            <div class="page-actions">
+                <a class="btn primary" id="auth-login" href="/auth/login"><svg class="logo-42" viewBox="0 0 137.52 96.5" aria-hidden="true"><polygon points="76,0 50.67,0 0,50.66 0,71.17 50.67,71.17 50.67,96.5 76,96.5 76,50.66 25.33,50.66"/><polygon points="86.85,25.33 112.19,0 86.85,0"/><polygon points="137.52,25.33 137.52,0 112.19,0 112.19,25.33 86.85,50.66 86.85,76 112.19,76 112.19,50.66"/><polygon points="137.52,50.66 112.19,76 137.52,76"/></svg><span id="auth-login-label">Se connecter avec 42</span></a>
+                <button class="btn ghost small" id="auth-logout" hidden>Se déconnecter</button>
+            </div>
+            <p class="hint" id="auth-msg" role="status"></p>
+        </div>
+
+        <div class="section">
+            <div class="section-head"><h2>Où tu en es</h2></div>
+            <div class="form">
+                <div class="field"><label for="f-level">Level actuel</label><input class="input" type="number" id="f-level" min="0" max="30" step="0.01" placeholder="ex : 9.42"></div>
+                <div class="field"><label for="f-events">Events validés</label><input class="input" type="number" id="f-events" min="0" max="99" step="1" placeholder="0"></div>
+                <div class="field"><label for="f-work">Note attendue en stage</label><input class="input" type="number" id="f-work" min="0" max="125" step="1" placeholder="100"></div>
+            </div>
+            <label class="option"><input type="checkbox" id="f-core"><span>J'ai terminé le tronc commun<small>ft_transcendence est validé</small></span></label>
+            <label class="option"><input type="checkbox" id="f-bonus"><span>Compter le bonus de coalition<small>+4,2 % d'XP sur chaque projet</small></span></label>
+        </div>
+
+        <div class="section">
+            <div class="section-head"><h2>Tes expériences en entreprise</h2><span class="progress" id="work-note"></span></div>
+            <p class="hint">Chaque titre demande des expériences en entreprise. Leur durée et leur XP changent beaucoup le chemin : choisis la formule que tu vises.</p>
+            <div class="opts four" id="works"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-head"><h2>Projets déjà validés</h2></div>
+            <p class="hint">Ils sont déjà dans ton level : les indiquer évite de te les reproposer et les compte pour le diplôme.</p>
+            <div class="done-chips" id="done-chips"></div>
+            <div class="search add">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+                <input type="text" id="search-done" placeholder="Ajouter un projet déjà validé…" autocomplete="off" aria-label="Ajouter un projet déjà validé">
+                <div class="suggest" id="suggest-done" hidden></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-head"><h2>Sauvegarde</h2></div>
+            <p class="hint">Ton profil et tes chemins restent dans ce navigateur. Exporte-les pour les garder ou les ouvrir sur un autre appareil.</p>
+            <div class="page-actions">
+                <button class="btn ghost small" id="export">Exporter mon profil</button>
+                <button class="btn ghost small" id="import">Importer un profil</button>
+                <input type="file" id="import-file" accept="application/json,.json" hidden>
+            </div>
+            <p class="hint" id="import-msg" role="status"></p>
+        </div>
+    </section>
+
+    <p class="foot" id="foot"></p>
+</main>
+
+<script src="/static/js/ferro.js"></script>
 <script src="/static/js/app.js"></script>
 </body>
 </html>

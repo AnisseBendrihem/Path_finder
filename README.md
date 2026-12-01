@@ -60,6 +60,25 @@ python3 app.py                    # Phase 3 : lance l'app web → http://localho
 
 ---
 
+## Connexion avec l'intra 42
+
+Le bouton **Se connecter avec 42** (page Profil) remplit tout seul le level, les projets validés et les events de l'étudiant connecté. C'est la connexion OAuth de 42 : l'étudiant s'identifie sur l'intra, jamais sur PathFinder, et le serveur ne garde ni son jeton ni son profil.
+
+Pour l'activer, il faut une application 42 :
+
+1. Sur https://profile.intra.42.fr/oauth/applications, crée une application avec comme **Redirect URI** l'adresse du site suivie de `/auth/callback` (en local : `http://localhost:5000/auth/callback`).
+2. Mets son UID et son SECRET dans `.env` à la racine :
+
+```env
+CLIENT_ID="UID_DE_L_APPLICATION"
+CLIENT_SECRET="SECRET_DE_L_APPLICATION"
+# en ligne seulement :
+# REDIRECT_URI="https://ton-site.fr/auth/callback"
+# SECRET_KEY="une longue chaine au hasard"
+```
+
+Sans ces clés, le site marche pareil : le profil se remplit à la main.
+
 ## Golden path (sans API)
 
 Le site sert à tout étudiant 42 : tu entres ton level, tes events et tes projets déjà validés, et il calcule pour chaque titre RNCP la **golden path**, c'est-à-dire la liste de projets qui remplit toutes les conditions avec le moins d'effort possible. Il marche **sans clés API 42**.
@@ -68,8 +87,16 @@ Le site sert à tout étudiant 42 : tu entres ton level, tes events et tes proje
 make run          # http://localhost:5000
 make catalog      # reconstruit static/projects_catalog.json
 make golden       # (optionnel) calcule les chemins en ligne de commande pour data/profile.json
+.venv/bin/python scripts/golden_path.py cyber   # idem, avec le parcours d'un domaine
 ```
 
+- **Mon objectif** : choisis ton domaine (cybersécurité, cloud et DevOps, IA et data, web, mobile, système, jeu vidéo et 3D, logiciel). Tu vois les projets qui comptent pour ce métier, ce qu'on y apprend, et le titre RNCP conseillé. Deux routes au choix :
+  - **la plus formatrice** : les incontournables du domaine sont dans le chemin, le reste est choisi parmi les projets les plus utiles au métier ;
+  - **la plus rapide** : le moins de travail possible pour obtenir le titre.
+- **RNCP 6 ou RNCP 7** : chaque domaine propose le meilleur titre à chaque niveau. Quand aucun titre du niveau voulu ne porte sur le domaine (jeu vidéo en RNCP 7, cybersécurité en RNCP 6…), c'est celui dont le chemin garde le plus de projets du domaine.
+- **Expériences en entreprise** : dans « Profil », choisis ta formule (deux stages de 6 mois, alternance d'un an puis un stage, alternance de deux ans, startup puis un stage). Sa durée et son XP entrent dans le calcul : une alternance de deux ans rapporte assez d'XP pour retirer plusieurs projets du chemin.
+- **Lien partageable** : `/?domaine=cyber` ouvre directement un parcours (`cyber`, `cloud`, `ia`, `web`, `mobile`, `systeme`, `graphisme`, `logiciel`), `&route=rapide` choisit la route la plus rapide, `&titre=6` ou `&titre=7` le niveau du titre.
+- **Application installable** : depuis le navigateur (« Installer PathFinder »). Les chemins déjà calculés restent consultables hors ligne. Le profil s'exporte et s'importe en JSON depuis « Mon profil ».
 - **Ton point de départ** : level, events, tronc commun, projets déjà validés. Le profil reste dans le navigateur.
 - **Quel diplôme ?** : une carte par titre RNCP, avec le nombre de projets et la durée estimée pour ton profil.
 - **Ton chemin** : les projets solo d'abord (du plus simple au plus dur), puis les projets de groupe. Coche un projet validé : ton level monte et la progression avance. Tu peux changer une note, l'ordre, ajouter ou retirer un projet, puis recalculer le chemin le plus court.
@@ -85,6 +112,7 @@ Données, dans `scripts/` :
 | `intra_marks.txt` | notes réellement obtenues (note max, taux de bonus et de réussite) | intra |
 | `prereqs.json` | prérequis de chaque projet | Holy Graph |
 | `gcc_rules.json` | projets comptant pour Group, Work, Suite et les options RNCP 7 | gcc.42.fr |
+| `careers.json` | parcours par domaine : projets pertinents (3 = incontournable, 2 = très utile, 1 = utile) et ce qu'on y apprend | jugement éditorial, à ajuster |
 | `effort.json` | effort estimé par projet, en semaines avec IA | estimation, à ajuster |
 
 `data/profile.json` (non versionné) contient ton level, tes events et tes projets validés.

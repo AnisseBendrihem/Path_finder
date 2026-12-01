@@ -2,6 +2,9 @@
 // Chaque palette definit papier, encre et accent, en clair et en sombre.
 // Ordre : paper, card, mist, line, ink, muted, accent-300, accent-500, accent-600, texte sur accent
 window.PF_PALETTES = [
+    {id: "42", name: "42",
+     light: "eceef1 f7f8fa e2e5e9 d3d7dd 0f1114 5d646e b5e4e4 00868a 006a6d fff",
+     dark:  "0c0e11 14171b 1a1e23 2a2f36 eef0f3 939aa5 0f4a4c 2fd4d6 74e7e8 04191a"},
     {id: "menthe", name: "Menthe",
      light: "f5f0e4 fbf8f0 ebe5d6 dcd4c1 2a2723 6b6558 bfe3d5 23876b 1b6e57 fff",
      dark:  "201f1b 272521 2b2925 3a3731 e4ded1 a39c8d 2c5a4c 7fdcbc a3e8cf 13261f"},
@@ -59,6 +62,7 @@ window.pfApplyPalette = function (id) {
         mode = localStorage.getItem('pathfinder-theme')
         palette = localStorage.getItem('pathfinder-palette')
     } catch { /* pas de choix enregistre : clair, menthe */ }
-    if (mode === 'dark') document.documentElement.classList.add('dark')
+    // sans choix enregistre, on suit le reglage du systeme
+    if (mode === 'dark' || (!mode && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
     window.pfApplyPalette(palette)
 }

@@ -7,10 +7,14 @@ Lance avec : python3 app.py
 Ouvre : http://localhost:5000
 """
 
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, send_from_directory, session, redirect
+from urllib.parse import urlencode
+import hmac
 import json
 import os
+import secrets
 import sys
+import time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -19,6 +23,11 @@ app = Flask(
     template_folder=os.path.join(BASE_DIR, "templates"),
     static_folder=os.path.join(BASE_DIR, "static"),
 )
+
+# Cle des cookies de session (connexion intra) : SECRET_KEY si elle est reglee,
+# sinon une cle tiree au demarrage (les connexions sont oubliees a chaque relance)
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+app.config.update(SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_HTTPONLY=True)
 
 # =============================================================
 # CHARGEMENT DES DONNEES
@@ -878,6 +887,171 @@ def api_profile():
         return jsonify({"error": "pas de profil"}), 404
 
 
+@app.route("/api/careers")
+def api_careers():
+    """Parcours par domaine : projets pertinents et titre RNCP conseille."""
+    with open(os.path.join(BASE_DIR, "scripts", "careers.json"), encoding="utf-8") as f:
+        return jsonify(json.load(f)["careers"])
+
+
+@app.route("/api/work-plans")
+def api_work_plans():
+    """Facons de faire ses experiences en entreprise (stages, alternance, startup)."""
+    sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+    from golden_path import WORK_PLANS
+    return jsonify(WORK_PLANS)
+
+
+@app.route("/sw.js")
+def service_worker():
+    """Servi a la racine pour que l'application installee couvre tout le site."""
+    r = send_from_directory(os.path.join(BASE_DIR, "static"), "sw.js", mimetype="text/javascript")
+    r.headers["Cache-Control"] = "no-cache"
+    return r
+
+
+# =============================================================
+# CONNEXION AVEC L'INTRA 42 (OAuth2, "Se connecter avec 42")
+# =============================================================
+# L'etudiant est envoye sur l'intra, qui le renvoie ici avec un code. Ce code
+# est echange contre un jeton qui sert une seule fois, a lire son level, ses
+# projets et ses events. Le profil est remis au navigateur puis oublie : rien
+# n'est garde sur le serveur, ni le jeton ni le profil.
+# Reglage : CLIENT_ID et CLIENT_SECRET dans .env (voir README).
+
+INTRA = "https://api.intra.42.fr"
+CURSUS_42 = 21
+_PENDING = {}      # profils en attente d'etre remis au navigateur : {cle: (heure, profil)}
+
+
+def intra_config():
+    """CLIENT_ID / CLIENT_SECRET / REDIRECT_URI, lus dans .env puis l'environnement."""
+    conf = {}
+    try:
+        with open(os.path.join(BASE_DIR, ".env"), encoding="utf-8") as f:
+            for line in f:
+                if "=" in line and not line.lstrip().startswith("#"):
+                    key, val = line.split("=", 1)
+                    conf[key.strip()] = val.strip().strip('"\'')
+    except FileNotFoundError:
+        pass
+    for key in ("CLIENT_ID", "CLIENT_SECRET", "REDIRECT_URI", "SECRET_KEY"):
+        if os.environ.get(key):
+            conf[key] = os.environ[key]
+    ok = bool(conf.get("CLIENT_ID")) and bool(conf.get("CLIENT_SECRET")) and "COLLE" not in conf.get("CLIENT_ID", "")
+    return conf if ok else None
+
+
+def redirect_uri(conf):
+    return conf.get("REDIRECT_URI") or request.url_root.rstrip("/") + "/auth/callback"
+
+
+def profile_from_intra(me, n_events):
+    """Reponse de /v2/me -> profil PathFinder (level, projets valides, projets en cours)."""
+    cursus = next((c for c in me.get("cursus_users") or []
+                   if c.get("cursus_id") == CURSUS_42 or (c.get("cursus") or {}).get("slug") == "42cursus"), None)
+    validated, in_progress = [], []
+    for pu in me.get("projects_users") or []:
+        project = pu.get("project") or {}
+        if CURSUS_42 not in (pu.get("cursus_ids") or []) or not project.get("name"):
+            continue
+        if pu.get("validated?"):
+            validated.append({"name": project["name"], "slug": project.get("slug", ""), "mark": pu.get("final_mark") or 100})
+        elif pu.get("status") in ("in_progress", "searching_a_group", "creating_group", "waiting_for_correction"):
+            in_progress.append(project["name"])
+    return {
+        "login": me.get("login", ""),
+        "level": int(float((cursus or {}).get("level") or 0) * 100) / 100,     # l'intra tronque
+        "events": n_events,
+        "validated": validated,
+        "in_progress": in_progress,
+    }
+
+
+def count_events(user_id, headers):
+    """Nombre d'events auxquels l'etudiant est inscrit ; None si l'intra ne repond pas."""
+    import requests
+    total = 0
+    try:
+        for page in range(1, 6):
+            r = requests.get(f"{INTRA}/v2/users/{user_id}/events_users", headers=headers, timeout=15,
+                             params={"page[size]": 100, "page[number]": page})
+            r.raise_for_status()
+            batch = r.json()
+            total += len(batch)
+            if len(batch) < 100:
+                break
+        return total
+    except (requests.RequestException, ValueError):
+        return None
+
+
+@app.route("/api/auth")
+def api_auth():
+    """Le bouton de connexion est-il utilisable, et qui est connecte ?"""
+    return jsonify({"configured": intra_config() is not None, "login": session.get("login")})
+
+
+@app.route("/auth/login")
+def auth_login():
+    conf = intra_config()
+    if not conf:
+        return redirect("/?connexion=absente#profil")
+    session["oauth_state"] = secrets.token_urlsafe(24)
+    return redirect(f"{INTRA}/oauth/authorize?" + urlencode({
+        "client_id": conf["CLIENT_ID"], "redirect_uri": redirect_uri(conf),
+        "response_type": "code", "scope": "public", "state": session["oauth_state"],
+    }))
+
+
+@app.route("/auth/callback")
+def auth_callback():
+    import requests
+    conf = intra_config()
+    state = session.pop("oauth_state", None)
+    code = request.args.get("code")
+    # state : la reponse doit venir de la demande que ce navigateur vient de faire
+    if not conf or not code or not state or not hmac.compare_digest(state, request.args.get("state", "")):
+        return redirect("/?connexion=erreur#profil")
+    try:
+        token = requests.post(f"{INTRA}/oauth/token", timeout=15, data={
+            "grant_type": "authorization_code", "client_id": conf["CLIENT_ID"],
+            "client_secret": conf["CLIENT_SECRET"], "code": code, "redirect_uri": redirect_uri(conf),
+        })
+        token.raise_for_status()
+        headers = {"Authorization": f"Bearer {token.json()['access_token']}"}
+        me = requests.get(f"{INTRA}/v2/me", headers=headers, timeout=15)
+        me.raise_for_status()
+        me = me.json()
+        profile = profile_from_intra(me, count_events(me.get("id"), headers))
+    except (requests.RequestException, ValueError, KeyError):
+        return redirect("/?connexion=erreur#profil")
+
+    now = time.time()
+    for key in [k for k, (t, _) in _PENDING.items() if now - t > 300]:
+        del _PENDING[key]
+    key = secrets.token_urlsafe(16)
+    _PENDING[key] = (now, profile)
+    session["pending"] = key
+    session["login"] = profile["login"]
+    return redirect("/?connexion=ok#chemin")
+
+
+@app.route("/api/me")
+def api_me():
+    """Remet au navigateur le profil lu sur l'intra, une seule fois."""
+    entry = _PENDING.pop(session.pop("pending", None), None)
+    if not entry:
+        return jsonify({"error": "aucun profil en attente"}), 404
+    return jsonify(entry[1])
+
+
+@app.route("/auth/logout", methods=["POST"])
+def auth_logout():
+    session.clear()
+    return jsonify({"ok": True})
+
+
 _GOLDEN_CACHE = {}
 
 
@@ -887,12 +1061,24 @@ def api_golden():
     sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
     from golden_path import compute_paths
 
+    def validated(v):
+        """Un projet valide : son nom, ou {nom, note}."""
+        if not isinstance(v, dict):
+            return {"name": str(v)[:120], "mark": 100}
+        try:
+            mark = max(0, min(125, int(v.get("mark") or 100)))
+        except (ValueError, TypeError):
+            mark = 100
+        return {"name": str(v.get("name", ""))[:120], "mark": mark}
+
     body = request.get_json(silent=True) or {}
     profile = {
         "level": body.get("level", 0),
-        "validated": [str(n)[:120] for n in (body.get("validated") or [])][:400],
+        "validated": [validated(v) for v in (body.get("validated") or [])[:400]],
         "work_mark": body.get("work_mark", 100),
         "prefer": [str(n)[:120] for n in (body.get("prefer") or [])][:400],
+        "career": str(body.get("career") or "")[:40],
+        "work": str(body.get("work") or "")[:20],
     }
     key = json.dumps(profile, sort_keys=True)
     if key not in _GOLDEN_CACHE:
@@ -1172,4 +1358,5 @@ if __name__ == "__main__":
     print("   -> Ouvre http://localhost:5000 dans ton navigateur")
     print("=" * 60)
     print("")
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    # En local seulement par defaut : le mode debug ne doit pas etre joignable depuis le reseau
+    app.run(debug=True, host=os.environ.get("HOST", "127.0.0.1"), port=5000)

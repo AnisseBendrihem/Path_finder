@@ -1,12 +1,14 @@
 # 🎮 42 RNCP PathFinder
 
-Application web qui calcule le **chemin optimal de projets** pour valider ton diplôme RNCP à l'École 42, personnalisé selon ton profil et tes objectifs.
+Application web qui calcule, pour n'importe quel étudiant de 42, les **projets à faire pour obtenir son titre RNCP** : soit par le chemin le plus rapide, soit en passant par les projets qui forment vraiment au métier visé (cybersécurité, cloud, IA, web, mobile, système, 3D, logiciel).
 
 ---
 
 ## Table des matières
 
 - [Installation](#installation)
+- [Connexion avec l'intra 42](#connexion-avec-lintra-42)
+- [Ce que fait le site](#ce-que-fait-le-site)
 - [Utilisation](#utilisation)
 - [Prérequis RNCP](#prérequis-rncp)
   - [RNCP 6 — Option 1 : Web + Mobile](#rncp-6--option-1--web--mobile)
@@ -26,37 +28,28 @@ Application web qui calcule le **chemin optimal de projets** pour valider ton di
   - [Group](#group-68-projets)
   - [Work](#work-12-projets)
   - [Suite](#suite-11-projets)
-- [Modes de calcul](#modes-de-calcul)
+- [Comment le chemin est calculé](#comment-le-chemin-est-calculé)
 - [Architecture du projet](#architecture-du-projet)
 
 ---
 
 ## Installation
 
-### 1. Créer tes clés API 42
-
-1. Va sur https://profile.intra.42.fr/oauth/applications
-2. **Register a new app** → Name : `pathfinder` | Redirect URI : `https://localhost`
-3. Copie le **UID** et le **SECRET**
-
-### 2. Configurer
-
-Renomme `.env.example` ou crée un fichier `.env` à la racine :
-
-```env
-CLIENT_ID="COLLE_TON_UID_ICI"
-CLIENT_SECRET="COLLE_TON_SECRET_ICI"
-LOGIN="TON_LOGIN_42"
-```
-
-### 3. Installer et lancer
+Il faut `git`, `make` et Python 3 (avec son module `venv`). Aucune clé API n'est nécessaire.
 
 ```bash
-pip install flask requests
-python3 scripts/fetch_data.py     # Phase 1 : récupère tes données → data/data.json
-python3 scripts/patch_tags.py     # Phase 2 : ajoute les tags RNCP aux projets
-python3 app.py                    # Phase 3 : lance l'app web → http://localhost:5000
+git clone https://github.com/AnisseBendrihem/Path_finder.git
+cd Path_finder && make
 ```
+
+Ouvre ensuite **http://localhost:5000**.
+
+- La première fois, `make` crée un environnement Python dans `.venv` et y installe Flask, requests et scipy (environ 230 Mo, connexion internet requise). Les fois suivantes il lance juste le site.
+- Le catalogue des projets est dans le dépôt : rien à télécharger depuis l'intra.
+- Tu remplis ton profil à la main (level, events, projets validés), ou tu actives la connexion 42 ci-dessous. Il reste enregistré dans ton navigateur.
+- `Ctrl+C` arrête le site. `make run` le relance, `make check` vérifie les chemins calculés, `make fclean` supprime l'environnement.
+
+Si `make` s'arrête sur `ensurepip is not available`, il manque le module `venv` : sur Debian et Ubuntu, `sudo apt install python3-venv`.
 
 ---
 
@@ -79,18 +72,11 @@ CLIENT_SECRET="SECRET_DE_L_APPLICATION"
 
 Sans ces clés, le site marche pareil : le profil se remplit à la main.
 
-## Golden path (sans API)
+## Ce que fait le site
 
 Le site sert à tout étudiant 42 : tu entres ton level, tes events et tes projets déjà validés, et il calcule pour chaque titre RNCP la **golden path**, c'est-à-dire la liste de projets qui remplit toutes les conditions avec le moins d'effort possible. Il marche **sans clés API 42**.
 
-```bash
-make run          # http://localhost:5000
-make catalog      # reconstruit static/projects_catalog.json
-make golden       # (optionnel) calcule les chemins en ligne de commande pour data/profile.json
-.venv/bin/python scripts/golden_path.py cyber   # idem, avec le parcours d'un domaine
-```
-
-- **Mon objectif** : choisis ton domaine (cybersécurité, cloud et DevOps, IA et data, web, mobile, système, jeu vidéo et 3D, logiciel). Tu vois les projets qui comptent pour ce métier, ce qu'on y apprend, et le titre RNCP conseillé. Deux routes au choix :
+- **Parcours** : vise directement un des quatre titres RNCP (le chemin le plus rapide de chaque niveau est la « golden path »), ou choisis ton domaine (cybersécurité, cloud et DevOps, IA et data, web, mobile, système, jeu vidéo et 3D, logiciel). Tu vois les projets qui comptent pour ce métier, ce qu'on y apprend, et le titre RNCP conseillé. Deux routes au choix :
   - **la plus formatrice** : les incontournables du domaine sont dans le chemin, le reste est choisi parmi les projets les plus utiles au métier ;
   - **la plus rapide** : le moins de travail possible pour obtenir le titre.
 - **RNCP 6 ou RNCP 7** : chaque domaine propose le meilleur titre à chaque niveau. Quand aucun titre du niveau voulu ne porte sur le domaine (jeu vidéo en RNCP 7, cybersécurité en RNCP 6…), c'est celui dont le chemin garde le plus de projets du domaine.
@@ -121,11 +107,19 @@ Données, dans `scripts/` :
 
 ## Utilisation
 
-1. Ouvre **http://localhost:5000**
-2. Consulte ton **dashboard** (progression pour chaque RNCP)
-3. Sélectionne le **RNCP** visé
-4. Choisis un **mode** (Fast / Opti / I Have Time)
-5. Clique **Générer** → plan personnalisé avec simulation
+1. **Profil** : indique ton level, tes events et tes projets validés (ou connecte-toi avec 42), puis ta formule en entreprise.
+2. **Parcours** : choisis « Je vise un titre » pour le chemin le plus rapide vers un titre RNCP, ou « Je pars d'un domaine » pour choisir ton métier, le niveau du titre et ta route.
+3. **Mon chemin** : la liste des projets à faire, dans l'ordre conseillé. Coche-les au fur et à mesure : ton level monte et la suite se met à jour.
+4. **Conditions** : ce que demande le titre, et ce que ton chemin remplit déjà.
+
+Commandes utiles pour qui veut modifier le projet :
+
+```bash
+make catalog      # reconstruit static/projects_catalog.json depuis les sources publiques
+make check        # vérifie que les chemins calculés remplissent bien les conditions des titres
+make golden       # calcule les chemins en ligne de commande pour data/profile.json
+.venv/bin/python scripts/golden_path.py cyber   # idem, avec le parcours d'un domaine
+```
 
 ---
 
@@ -562,54 +556,51 @@ Données, dans `scripts/` :
 
 ---
 
-## Modes de calcul
+## Comment le chemin est calculé
 
-### 🏎️ Fast Run
-Le chemin le **plus court** vers le diplôme. Priorité aux projets multi-tags, minimum de projets.
+`scripts/golden_path.py` résout un programme linéaire en nombres entiers : il choisit les projets qui remplissent toutes les conditions du titre (level, XP et nombre de projets de chaque option, 2 projets de groupe, projet Suite, prérequis) pour le moins de semaines de travail possible. Ce que tu as déjà validé est déduit de chaque condition.
 
-### 🎯 Opti Run
-Le diplôme + un **profil métier concret**. Tu choisis une orientation :
-- ☁️ DevOps / Cloud
-- 🔒 Cybersécurité
-- 🤖 IA / Data Science
-- 🌐 Développement Web
-- ⚙️ Systèmes / Kernel
+- **Route la plus rapide** : le moins de travail possible, quel que soit le sujet des projets.
+- **Route la plus formatrice** : les projets incontournables du domaine choisi sont imposés, et les autres sont pris de préférence parmi ceux qui servent au métier (`scripts/careers.json`).
+- **Expériences en entreprise** : la formule choisie (stages, alternance, startup) apporte son XP et sa durée.
 
-L'algorithme priorise les projets les plus valorisés dans ton domaine.
-
-### 🏆 I Have Time
-Le **profil le plus puissant possible**. Projets impressionnants et formateurs, sans contrainte de temps.
+Les durées des projets sont des estimations (`scripts/effort.json`) et les notes visées montent jusqu'à 125 quand le bonus est couramment obtenu : prends le résultat comme un ordre de grandeur.
 
 ---
 
 ## Architecture du projet
 
 ```
-pathfinder/
-├── .gitignore                      # Fichiers ignorés par git
-├── .env                            # Credentials API 42 (non versionné)
-├── README.md                       # Ce fichier
-├── requirements.txt                # Dépendances Python
-├── app.py                          # Serveur web Flask (entry point)
-│
-├── docs/
-│   └── 42_RNCP_PathFinder_Prompt.md   # Spécification complète du projet
+Path_finder/
+├── Makefile                        # make = installe et lance le site
+├── requirements.txt                # Flask, requests, scipy
+├── app.py                          # serveur Flask : pages, calcul des chemins, connexion 42
+├── .env                            # clés de l'application 42, optionnel (non versionné)
 │
 ├── scripts/
-│   ├── fetch_data.py               # Phase 1 : récupération données API 42
-│   └── patch_tags.py               # Phase 2 : ajout des tags RNCP
-│
-├── data/
-│   └── data.json                   # Données générées (gitignored)
+│   ├── golden_path.py              # le calcul des chemins
+│   ├── check_paths.py              # vérification indépendante des chemins (make check)
+│   ├── build_catalog.py            # construit static/projects_catalog.json
+│   ├── careers.json                # parcours par domaine
+│   ├── effort.json                 # durée estimée de chaque projet
+│   ├── prereqs.json                # prérequis du Holy Graph
+│   ├── gcc_rules.json              # règles Group / Work / Suite
+│   ├── intra_projects.txt          # XP, statut, solo ou groupe
+│   ├── intra_marks.txt             # notes réellement obtenues
+│   ├── fetch_data.py               # ancien outil : lit un profil par l'API 42
+│   └── patch_tags.py               # ancien outil : tags RNCP de data/data.json
 │
 ├── templates/
-│   └── index.html                  # Page HTML principale
+│   └── index.html                  # la page
 │
 └── static/
-    ├── css/
-    │   └── style.css               # Styles de l'interface
-    └── js/
-        └── main.js                 # Logique frontend
+    ├── projects_catalog.json       # catalogue des projets et des titres RNCP
+    ├── css/app.css                 # styles
+    ├── js/app.js                   # logique de l'interface
+    ├── js/ferro.js                 # interrupteur de thème et vague d'encre
+    ├── js/theme.js                 # palettes de couleur
+    ├── sw.js, manifest.webmanifest # application installable
+    └── css/style.css, js/main.js   # ancienne interface, plus utilisée
 ```
 
 ---
